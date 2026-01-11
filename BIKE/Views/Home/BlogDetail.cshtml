@@ -1,0 +1,321 @@
+@{
+    ViewData["Title"] = "Chi tiết Blog";
+}
+@model BIKE.Models.Blog
+@using BIKE.Models
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/assets/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Blog">Blog <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span>Chi tiết <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-3 bread">@Model.Title</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 ftco-animate">
+                <h2 class="mb-3">@Model.Title</h2>
+                <div class="meta mb-3">
+                    <div><a href="#"><i class="icon-calendar"></i> @(Model.PostedDate?.ToString("dd.MM.yyyy") ?? "N/A")</a></div>
+                    <div><a href="#"><i class="icon-person"></i> Admin</a></div>
+                    <div><a href="#"><i class="icon-chat"></i> @(Model.BlogComments?.Count ?? 0) bình luận</a></div>
+                </div>
+                
+                @if (!string.IsNullOrEmpty(Model.Thumbnail))
+                {
+                    <div class="mb-4">
+                        <img src="@Model.Thumbnail" alt="@Model.Title" class="img-fluid rounded">
+                    </div>
+                }
+                
+                @if (!string.IsNullOrEmpty(Model.Summary))
+                {
+                    <div class="mb-4">
+                        <p class="lead">@Model.Summary</p>
+                    </div>
+                }
+                
+                <div class="blog-content">
+                    @Html.Raw(Model.Content)
+                </div>
+
+                <!-- Comments Section -->
+                <div class="pt-5 mt-5">
+                    <h3 class="mb-5">@(Model.BlogComments?.Count ?? 0) Bình luận</h3>
+                    <ul class="comment-list">
+                        @if (Model.BlogComments != null && Model.BlogComments.Any())
+                        {
+                            @foreach (var comment in Model.BlogComments.OrderByDescending(c => c.CommentDate))
+                            {
+                                <li class="comment">
+                                    <div class="vcard bio">
+                                        <img src="/assets/images/person_1.jpg" alt="Image placeholder">
+                                    </div>
+                                    <div class="comment-body">
+                                        <h3>@comment.Name</h3>
+                                        <div class="meta">@comment.CommentDate.ToString("dd.MM.yyyy HH:mm")</div>
+                                        <p>@comment.Content</p>
+                                    </div>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="comment">
+                                <p class="text-muted">Chưa có bình luận nào. Hãy là người đầu tiên bình luận!</p>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Comment Form Section -->
+                    <div class="comment-form-wrap pt-5">
+                        <h3 class="mb-5">Viết bình luận</h3>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <div id="commentAlert"></div>
+                            <form id="commentForm" class="p-5 bg-light">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" id="blogId" value="@Model.BlogID" />
+                                <div class="form-group">
+                                    <label for="commentContent">Nội dung bình luận <span class="text-danger">*</span></label>
+                                    <textarea id="commentContent" name="content" class="form-control" rows="5" placeholder="Nhập bình luận của bạn..." required></textarea>
+                                    <small class="form-text text-muted" id="commentContentError"></small>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary py-3 px-4" id="commentSubmitBtn">
+                                        <span class="spinner-border spinner-border-sm d-none" id="commentSpinner" role="status" aria-hidden="true"></span>
+                                        <i class="ion-ios-send" id="commentIcon"></i> <span id="commentBtnText">Gửi bình luận</span>
+                                    </button>
+                                </div>
+                            </form>
+                        }
+                        else
+                        {
+                            <div class="p-5 bg-light text-center">
+                                <p class="mb-3">Vui lòng đăng nhập để bình luận.</p>
+                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#loginModal" data-redirect-url="@Url.Action("BlogDetail", "Home", new { id = Model.BlogID })">
+                                    <i class="ion-ios-log-in"></i> Đăng nhập
+                                </button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4 sidebar ftco-animate">
+                <div class="sidebar-box">
+                    <form action="#" class="search-form">
+                        <div class="form-group">
+                            <span class="icon ion-ios-search"></span>
+                            <input type="text" class="form-control" placeholder="Tìm kiếm...">
+                        </div>
+                    </form>
+                </div>
+
+                @if (ViewBag.RelatedBlogs != null && ((List<Blog>)ViewBag.RelatedBlogs).Any())
+                {
+                    <div class="sidebar-box ftco-animate">
+                        <h3 class="heading-sidebar">Bài viết liên quan</h3>
+                        @foreach (var relatedBlog in (List<Blog>)ViewBag.RelatedBlogs)
+                        {
+                            <div class="block-21 mb-4 d-flex">
+                                <a class="blog-img mr-4" style="background-image: url(@(!string.IsNullOrEmpty(relatedBlog.Thumbnail) ? relatedBlog.Thumbnail : "/assets/images/image_1.jpg"));"></a>
+                                <div class="text">
+                                    <h3 class="heading"><a asp-controller="Home" asp-action="BlogDetail" asp-route-id="@relatedBlog.BlogID">@relatedBlog.Title</a></h3>
+                                    <div class="meta">
+                                        <div><a href="#"><span class="icon-calendar"></span> @(relatedBlog.PostedDate?.ToString("dd.MM.yyyy") ?? "N/A")</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+
+                <div class="sidebar-box ftco-animate">
+                    <h3 class="heading-sidebar">Tags</h3>
+                    <div class="tagcloud">
+                        <a href="#" class="tag-cloud-link">Xe máy</a>
+                        <a href="#" class="tag-cloud-link">Du lịch</a>
+                        <a href="#" class="tag-cloud-link">Kinh nghiệm</a>
+                        <a href="#" class="tag-cloud-link">Hướng dẫn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .blog-content {
+        line-height: 1.8;
+        font-size: 16px;
+    }
+    .blog-content p {
+        margin-bottom: 1.5rem;
+    }
+    .blog-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 5px;
+        margin: 1rem 0;
+    }
+    .comment-list {
+        list-style: none;
+        padding: 0;
+    }
+    .comment {
+        margin-bottom: 2rem;
+        display: flex;
+    }
+    .comment .vcard {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        margin-right: 1rem;
+        overflow: hidden;
+    }
+    .comment .vcard img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .comment-body {
+        flex: 1;
+    }
+    .comment-body h3 {
+        font-size: 18px;
+        margin-bottom: 0.5rem;
+    }
+    .comment-body .meta {
+        font-size: 14px;
+        color: #999;
+        margin-bottom: 0.5rem;
+    }
+    .comment-form-wrap {
+        margin-top: 3rem;
+    }
+    .comment-form-wrap .bg-light {
+        border-radius: 8px;
+        padding: 2rem !important;
+    }
+    #commentAlert {
+        margin-bottom: 1rem;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Handle comment form submission
+            $('#commentForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                var content = $('#commentContent').val().trim();
+                var blogId = $('#blogId').val();
+                
+                // Clear previous alerts
+                $('#commentAlert').html('');
+                $('#commentContentError').text('').removeClass('text-danger');
+                
+                // Validate content
+                if (!content || content.length === 0) {
+                    $('#commentContentError').text('Vui lòng nhập nội dung bình luận').addClass('text-danger');
+                    return;
+                }
+                
+                if (content.length < 10) {
+                    $('#commentContentError').text('Bình luận phải có ít nhất 10 ký tự').addClass('text-danger');
+                    return;
+                }
+                
+                // Show loading state
+                $('#commentSubmitBtn').prop('disabled', true);
+                $('#commentSpinner').removeClass('d-none');
+                $('#commentIcon').addClass('d-none');
+                $('#commentBtnText').text('Đang gửi...');
+                
+                // Get anti-forgery token
+                var token = $('input[name="__RequestVerificationToken"]').val();
+                
+                // Send AJAX request
+                $.ajax({
+                    url: '@Url.Action("AddComment", "Home")',
+                    type: 'POST',
+                    data: {
+                        blogId: blogId,
+                        content: content,
+                        __RequestVerificationToken: token
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        $('#commentSubmitBtn').prop('disabled', false);
+                        $('#commentSpinner').addClass('d-none');
+                        $('#commentIcon').removeClass('d-none');
+                        $('#commentBtnText').text('Gửi bình luận');
+                        
+                        if (response.success) {
+                            $('#commentAlert').html('<div class="alert alert-success alert-dismissible fade show"><i class="ion-ios-checkmark-circle"></i> ' + response.message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                            $('#commentForm')[0].reset();
+                            
+                            // Reload page after 1 second to show new comment
+                            setTimeout(function() {
+                                location.reload();
+                            }, 1000);
+                        } else {
+                            if (response.requiresLogin) {
+                                // Show login modal
+                                $('#loginModal').modal('show');
+                                // Store redirect URL
+                                var currentUrl = window.location.href;
+                                localStorage.setItem('loginRedirectUrl', currentUrl);
+                            } else {
+                                $('#commentAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> ' + response.message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        $('#commentSubmitBtn').prop('disabled', false);
+                        $('#commentSpinner').addClass('d-none');
+                        $('#commentIcon').removeClass('d-none');
+                        $('#commentBtnText').text('Gửi bình luận');
+                        
+                        var message = 'Đã xảy ra lỗi. Vui lòng thử lại.';
+                        if (xhr.status === 401 || xhr.status === 403) {
+                            // Unauthorized - show login modal
+                            $('#loginModal').modal('show');
+                            var currentUrl = window.location.href;
+                            localStorage.setItem('loginRedirectUrl', currentUrl);
+                        } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                            message = xhr.responseJSON.message;
+                            $('#commentAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> ' + message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                        } else {
+                            $('#commentAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> ' + message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                        }
+                    }
+                });
+            });
+            
+            // Real-time validation
+            $('#commentContent').on('input', function() {
+                var content = $(this).val().trim();
+                if (content.length > 0 && content.length < 10) {
+                    $('#commentContentError').text('Bình luận phải có ít nhất 10 ký tự').addClass('text-danger');
+                } else {
+                    $('#commentContentError').text('').removeClass('text-danger');
+                }
+            });
+        });
+    </script>
+}
+

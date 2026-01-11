@@ -1,0 +1,103 @@
+@{
+    ViewData["Title"] = "Contact";
+}
+@model BIKE.Models.Contact
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url(/images/contact/anh2.jpg);" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs"><span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span> <span>Liên hệ <i class="ion-ios-arrow-forward"></i></span></p>
+                <h1 class="mb-3 bread">Liên hệ với chúng tôi</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section contact-section">
+    <div class="container">
+        <div class="row d-flex contact-info">
+            <div class="col-md-12 mb-4">
+                <h2 class="h4">Thông tin Liên Hệ</h2>
+            </div>
+            <div class="w-100"></div>
+            <div class="col-md-3 d-flex">
+                <div class="bg-light align-self-stretch box p-4 text-center">
+                    <h3 class="mb-4">Address</h3>
+                    <p>182 Lê Duẩn , Phường Trường Vinh , Tỉnh Nghệ An</p>
+                </div>
+            </div>
+            <div class="col-md-3 d-flex">
+                <div class="bg-light align-self-stretch box p-4 text-center">
+                    <h3 class="mb-4">Phone</h3>
+                    <p><a href="tel://1234567920">+84 976614310</a></p>
+                </div>
+            </div>
+            <div class="col-md-3 d-flex">
+                <div class="bg-light align-self-stretch box p-4 text-center">
+                    <h3 class="mb-4">Email</h3>
+                    <p><a href="mailto:info@yourdomain.com">motogo@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="col-md-3 d-flex">
+                <div class="bg-light align-self-stretch box p-4 text-center">
+                    <h3 class="mb-4">Website</h3>
+                    <p><a href="#">yoursite.com</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="row block-9">
+            <!-- Form contact ở trên -->
+            <div class="col-md-12 mb-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        @if (TempData["SuccessMessage"] != null)
+                        {
+                            <div class="alert alert-success" role="alert">
+                                @TempData["SuccessMessage"]
+                            </div>
+                        }
+                        @if (TempData["ErrorMessage"] != null)
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                @TempData["ErrorMessage"]
+                            </div>
+                        }
+                        <form asp-controller="Home" asp-action="Contact" method="post" class="bg-light p-5 contact-form">
+                            @Html.AntiForgeryToken()
+                            <div class="form-group">
+                                <input type="text" asp-for="Name" class="form-control" placeholder="Tên của bạn" required>
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" asp-for="Email" class="form-control" placeholder="Email của bạn">
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" asp-for="Phone" class="form-control" placeholder="Số điện thoại">
+                                <span asp-validation-for="Phone" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" asp-for="Subject" class="form-control" placeholder="Tiêu đề">
+                                <span asp-validation-for="Subject" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <textarea asp-for="Message" cols="30" rows="7" class="form-control" placeholder="Nội dung tin nhắn"></textarea>
+                                <span asp-validation-for="Message" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Gửi tin nhắn" class="btn btn-primary py-3 px-5">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bản đồ ở dưới, full width và to hơn -->
+            <div class="col-md-12">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.110016605231!2d105.69316507465537!3d18.659058464930418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3139cddf0bf20f23%3A0x86154b56a284fa6d!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBWaW5o!5e0!3m2!1svi!2s!4v1764818461301!5m2!1svi!2s" style="width: 100%; height: 500px; border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</section>

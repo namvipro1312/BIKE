@@ -1,0 +1,170 @@
+@{
+    ViewData["Title"] = "Đánh giá";
+}
+@using BIKE.Models
+
+@{
+    var order = ViewBag.Order as Order;
+}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/assets/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span><a asp-action="MyRentals">Đơn thuê của tôi <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span>Đánh giá <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-3 bread">Đánh giá đơn thuê</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (order != null && order.OrderDetails != null && order.OrderDetails.Any())
+        {
+            <div class="row">
+                <div class="col-md-8 offset-md-2">
+                    <div class="card">
+                        <div class="card-header bg-warning text-white">
+                            <h4 class="mb-0"><i class="ion-ios-star"></i> Đánh giá xe thuê</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-4">Mã đơn: <strong>@order.OrderCode</strong></p>
+
+                            @foreach (var detail in order.OrderDetails)
+                            {
+                                <div class="border rounded p-4 mb-4">
+                                    <div class="row mb-3">
+                                        <div class="col-md-3">
+                                            @if (!string.IsNullOrEmpty(detail.Product.Image))
+                                            {
+                                                <img src="@detail.Product.Image" alt="@detail.Product.ProductName" class="img-fluid rounded">
+                                            }
+                                        </div>
+                                        <div class="col-md-9">
+                                            <h5>@detail.Product.ProductName</h5>
+                                            <p class="text-muted mb-0">
+                                                @(detail.Product.Brand?.BrandName ?? "") - 
+                                                @(detail.Product.ProductCategory?.CategoryName ?? "")
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <form method="post" asp-action="Review" class="review-form" data-product-id="@detail.ProductID">
+                                        <input type="hidden" name="orderId" value="@order.OrderID" />
+                                        <input type="hidden" name="productId" value="@detail.ProductID" />
+
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Đánh giá <span class="text-danger">*</span></label>
+                                            <div class="rating-input mb-3">
+                                                @for (int i = 5; i >= 1; i--)
+                                                {
+                                                    <input type="radio" name="rating" value="@i" id="rating_@detail.ProductID@i" required>
+                                                    <label for="rating_@detail.ProductID@i" class="rating-star">
+                                                        <i class="ion-ios-star"></i>
+                                                    </label>
+                                                }
+                                            </div>
+                                            <small class="text-muted">Chọn số sao từ 1 đến 5</small>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="comment_@detail.ProductID" class="font-weight-bold">Nhận xét</label>
+                                            <textarea name="comment" id="comment_@detail.ProductID" class="form-control" rows="4" placeholder="Chia sẻ trải nghiệm của bạn về xe này..."></textarea>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <button type="submit" class="btn btn-warning btn-lg">
+                                                <i class="ion-ios-checkmark-circle"></i> Gửi đánh giá
+                                            </button>
+                                            <a asp-action="MyRentals" class="btn btn-secondary btn-lg ml-2">
+                                                <i class="ion-ios-arrow-back"></i> Quay lại
+                                            </a>
+                                        </div>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center py-5">
+                    <i class="ion-ios-alert-outline" style="font-size: 64px; color: #ccc;"></i>
+                    <h4 class="mt-3">Không tìm thấy thông tin đơn thuê</h4>
+                    <a asp-action="MyRentals" class="btn btn-primary mt-3">
+                        <i class="ion-ios-arrow-back"></i> Quay lại danh sách đơn thuê
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        .rating-input {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+
+        .rating-input input[type="radio"] {
+            display: none;
+        }
+
+        .rating-input label {
+            font-size: 2em;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin-right: 5px;
+        }
+
+        .rating-input label:hover,
+        .rating-input label:hover ~ label {
+            color: #ffc107;
+        }
+
+        .rating-input input[type="radio"]:checked ~ label {
+            color: #ffc107;
+        }
+
+        .rating-input input[type="radio"]:checked ~ label ~ label {
+            color: #ffc107;
+        }
+    </style>
+    <script>
+        $(document).ready(function() {
+            $('.rating-input input[type="radio"]').on('change', function() {
+                var rating = $(this).val();
+                var labels = $(this).closest('.rating-input').find('label');
+                labels.each(function(index) {
+                    if (index < rating) {
+                        $(this).find('i').removeClass('ion-ios-star-outline').addClass('ion-ios-star');
+                    } else {
+                        $(this).find('i').removeClass('ion-ios-star').addClass('ion-ios-star-outline');
+                    }
+                });
+            });
+        });
+    </script>
+}

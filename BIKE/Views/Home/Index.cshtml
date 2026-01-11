@@ -1,0 +1,324 @@
+﻿@{
+    ViewData["Title"] = "Trang Chủ";
+}
+@using BIKE.Models
+
+<div class="hero-wrap ftco-degree-bg" style="background-image: url('/assets/images/image_7.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text justify-content-start align-items-center justify-content-center">
+            <div class="col-lg-8 ftco-animate">
+                <div class="text w-100 text-center mb-md-5 pb-md-5">
+                    <h1 class="mb-4">Cách Nhanh Chóng Dễ Dàng Để Thuê Xe</h1>
+                    <p style="font-size: 18px;">Thuê xe máy tại MotoGo - Dịch vụ thuê xe uy tín, chất lượng với đa dạng các loại xe từ xe số, xe tay ga đến xe côn tay. Đặt xe nhanh chóng, thanh toán tiện lợi, hỗ trợ 24/7.</p>
+                    <a href="https://vimeo.com/45830194" class="icon-wrap popup-vimeo d-flex align-items-center mt-4 justify-content-center">
+                        <div class="icon d-flex align-items-center justify-content-center">
+                            <span class="ion-ios-play"></span>
+                        </div>
+                        <div class="heading-title ml-5">
+                            <span>Thuê xe máy dễ dàng</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="ftco-section ftco-no-pt bg-light">
+    <div class="container">
+        <div class="row no-gutters">
+            <div class="col-md-12	featured-top">
+                <div class="row no-gutters">
+                    <div class="col-md-4 d-flex align-items-center">
+                        <div class="request-form ftco-animate bg-primary p-4">
+                            <h2>Tạo chuyến đi của bạn</h2>
+                            <p class="text-white mb-4">Chọn xe và đặt lịch thuê ngay bây giờ</p>
+                            <div class="form-group">
+                                <a asp-controller="Home" asp-action="Cars" class="btn btn-secondary btn-lg btn-block py-3">
+                                    <i class="ion-ios-search"></i> Xem danh sách xe
+                                </a>
+                            </div>
+                            <div class="form-group mb-0">
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <a asp-controller="Rental" asp-action="MyRentals" class="btn btn-light btn-lg btn-block py-3">
+                                        <i class="ion-ios-list"></i> Xem đơn thuê của tôi
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="#" class="btn btn-light btn-lg btn-block py-3" data-toggle="modal" data-target="#loginModal">
+                                        <i class="ion-ios-person"></i> Đăng nhập để đặt xe
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8 d-flex align-items-center">
+                        <div class="services-wrap rounded-right w-100">
+                            <h3 class="heading-section mb-4">Cách tốt hơn để thuê xe hoàn hảo của bạn</h3>
+                            <div class="row d-flex mb-4">
+                                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                                    <div class="services w-100 text-center">
+                                        <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-route"></span></div>
+                                        <div class="text w-100">
+                                            <h3 class="heading mb-2">Chọn Địa Điểm Của Bạn </h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                                    <div class="services w-100 text-center">
+                                        <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-handshake"></span></div>
+                                        <div class="text w-100">
+                                            <h3 class="heading mb-2">Chọn ưu đãi tốt nhất</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                                    <div class="services w-100 text-center">
+                                        <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-rent"></span></div>
+                                        <div class="text w-100">
+                                            <h3 class="heading mb-2">Đặt xe thuê của bạn</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p><a asp-controller="Home" asp-action="Cars" class="btn btn-primary py-3 px-4">Đặt trước chiếc xe hoàn hảo của bạn </a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+<section class="ftco-section ftco-no-pt bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12 heading-section text-center ftco-animate mb-5">
+                <span class="subheading">Những gì chúng tôi cung cấp</span>
+                <h2 class="mb-2">Xe Nổi Bật</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="carousel-car owl-carousel">
+                    @{
+                        var featuredProductsList = ViewBag.FeaturedProducts as List<BIKE.Models.Product>;
+                    }
+                    @if (featuredProductsList != null && featuredProductsList.Any())
+                    {
+                        @foreach (var product in featuredProductsList)
+                        {
+                            // Chỉ dùng ảnh từ trường Image của Product
+                            var imageUrl = !string.IsNullOrEmpty(product.Image) ? product.Image : "/assets/images/car-1.jpg";
+                            <div class="item">
+                                <div class="car-wrap rounded ftco-animate">
+                                    <div class="img rounded d-flex align-items-end" style="background-image: url(@imageUrl);">
+                                    </div>
+                                    <div class="text">
+                                        <h2 class="mb-0"><a asp-controller="Home" asp-action="Detail" asp-route-id="@product.ProductID">@product.ProductName</a></h2>
+                                        <div class="d-flex mb-3">
+                                            <span class="cat">@(product.Brand?.BrandName ?? "Chưa xác định")</span>
+                                            <p class="price ml-auto">@((product.PricePerDay ?? 0).ToString("N0"))đ <span>/ngày</span></p>
+                                        </div>
+                                        <p class="d-flex mb-0 d-block">
+                                            @if (User.Identity?.IsAuthenticated == true)
+                                            {
+                                                @if (product.Status == "Có sẵn" || product.Status == "Available" || product.Status == "Sẵn sàng" || product.Status == "SanSang")
+                                                {
+                                                    <a asp-controller="Rental" asp-action="Book" asp-route-productId="@product.ProductID" class="btn btn-primary py-2 mr-1">Đặt ngay</a>
+                                                }
+                                                else
+                                                {
+                                                    <button class="btn btn-secondary py-2 mr-1" disabled>Không có sẵn</button>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <a href="#" class="btn btn-primary py-2 mr-1" data-toggle="modal" data-target="#loginModal" data-product-id="@product.ProductID" data-redirect-url="@Url.Action("Book", "Rental", new { productId = product.ProductID })">Đặt ngay</a>
+                                            }
+                                            <a asp-controller="Home" asp-action="Detail" asp-route-id="@product.ProductID" class="btn btn-secondary py-2 ml-1">Chi tiết</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="item">
+                            <div class="car-wrap rounded ftco-animate">
+                                <div class="text text-center p-4">
+                                    <p>Chưa có xe nào</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-about">
+    <div class="container">
+        <div class="row no-gutters">
+            <div class="col-md-6 p-md-5 img img-2 d-flex justify-content-center align-items-center" style="background-image: url(/assets/images/about.jpg);">
+            </div>
+            <div class="col-md-6 wrap-about ftco-animate">
+                <div class="heading-section heading-section-white pl-md-5">
+                    <span class="subheading">Về chúng tôi</span>
+                    <h2 class="mb-4">Chào mừng đến với MotoGo</h2>
+
+                    <p>MOTOGO là dịch vụ cho thuê xe máy tự lái chuyên nghiệp tại Việt Nam, cho phép người thuê có thể nhận xe tại một điểm và trả xe tại một điểm khác trên cùng một hệ thống. Với mục tiêu tạo ra tạo sự thuận tiện tối đa cho khách thuê xe, chúng tôi sẽ xây dựng hệ thống các trạm, điểm giao nhận xe trải dài tại tất cả các tỉnh thành phố du lịch, tạo ra mạng lưới điểm giao nhận xe rộng khắp cho phép người thuê nhận và đi đến bất kỳ thành phố nào cũng có thể trả xe.</p>
+                    <p>Với quan điểm 1 chiếc xe tốt quyết định 80% thành công của một chuyến đi, MOTOGO cam kết tiêu chí: Bảo hành an toàn Giá cả hợp lý.Phục vụ tận tâm.Tư vấn nhiệt tình.</p>
+                    <p><a asp-controller="Home" asp-action="Cars" class="btn btn-primary py-3 px-4">Tìm kiếm xe</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-7 text-center heading-section ftco-animate">
+                <span class="subheading">Dịch vụ</span>
+                <h2 class="mb-3">Dịch vụ mới nhất của chúng tôi</h2>
+            </div>
+        </div>
+
+
+
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="services services-2 w-100 text-center">
+                    <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-wedding-car"></span></div>
+                    <div class="text w-100">
+                        <h3 class="heading mb-2">Giao Xe Tận Nơi</h3>
+                        <p>Chúng tôi giao xe miễn phí trong bán kính 5km nội thành, giao tại sân bay, nhà ga hoặc khách sạn của bạn</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="services services-2 w-100 text-center">
+                    <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-transportation"></span></div>
+                    <div class="text w-100">
+                        <h3 class="heading mb-2">Cho Thuê Ngắn & Dài Hạn</h3>
+                        <p>Đa dạng các gói thuê linh hoạt theo ngày, tuần hoặc tháng với mức giá ưu đãi. Phù hợp cho cả khách du lịch và người đi làm.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="services services-2 w-100 text-center">
+                    <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-car"></span></div>
+                    <div class="text w-100">
+                        <h3 class="heading mb-2">Hỗ Trợ Kỹ Thuật 24/7</h3>
+                        <p>Đội ngũ kỹ thuật viên sẵn sàng hỗ trợ bạn mọi lúc mọi nơi khi xe gặp sự cố.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-intro" style="background-image: url(/assets/images/bg_3.jpg);">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-md-6 heading-section heading-section-white ftco-animate">
+                <h2 class="mb-3">Bạn muốn kiếm tiền cùng chúng tôi? Vậy đừng trễ nữa.</h2>
+                <a href="#" class="btn btn-primary btn-lg">Trở thành nhân viên</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Bài Viết</span>
+                <h2>Bài viết gần đây</h2>
+            </div>
+        </div>
+        <div class="row d-flex">
+            @if (ViewBag.RecentPosts != null)
+            {
+                @foreach (dynamic blog in ViewBag.RecentPosts)
+                {
+                    <div class="col-md-4 d-flex ftco-animate">
+                        <div class="blog-entry justify-content-end">
+                            <a asp-controller="Home" asp-action="BlogDetail" asp-route-id="@blog.BlogID" class="block-20" style="background-image: url(@(!string.IsNullOrEmpty(blog.Thumbnail) ? blog.Thumbnail : "/assets/images/image_1.jpg"));">
+                            </a>
+                            <div class="text pt-4">
+                                <div class="meta mb-3">
+                                    <div><a href="#">@blog.PostedDate.ToString("dd.MM.yyyy")</a></div>
+                                    <div><a href="#">@(blog.AuthorAccount?.Username ?? "Admin")</a></div>
+                                    <div><a href="#" class="meta-chat"><span class="icon-chat"></span> @(blog.BlogComments?.Count ?? 0)</a></div>
+                                </div>
+                                <h3 class="heading mt-2"><a asp-controller="Home" asp-action="BlogDetail" asp-route-id="@blog.BlogID">@blog.Title</a></h3>
+                                <p><a asp-controller="Home" asp-action="BlogDetail" asp-route-id="@blog.BlogID" class="btn btn-primary">Đọc thêm</a></p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-md-12 text-center">
+                    <p>Chưa có bài viết nào</p>
+                </div>
+            }
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-12 text-center">
+                <a asp-controller="Home" asp-action="Blog" class="btn btn-primary py-3 px-5">Xem tất cả bài viết</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-counter ftco-section img bg-light" id="section-counter">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-lg-3 justify-content-center counter-wrap ftco-animate">
+                <div class="block-18">
+                    <div class="text text-border d-flex align-items-center">
+                        <strong class="number" data-number="60">0</strong>
+                        <span>Năm <br>Kinh nghiệm</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 justify-content-center counter-wrap ftco-animate">
+                <div class="block-18">
+                    <div class="text text-border d-flex align-items-center">
+                        <strong class="number" data-number="@(ViewBag.TotalBikes ?? 0)">0</strong>
+                        <span>Tổng số <br>Xe</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 justify-content-center counter-wrap ftco-animate">
+                <div class="block-18">
+                    <div class="text text-border d-flex align-items-center">
+                        <strong class="number" data-number="@(ViewBag.TotalCustomers ?? 0)">0</strong>
+                        <span>Khách hàng <br>Hài lòng</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 justify-content-center counter-wrap ftco-animate">
+                <div class="block-18">
+                    <div class="text d-flex align-items-center">
+                        <strong class="number" data-number="@(ViewBag.TotalRentals ?? 0)">0</strong>
+                        <span>Tổng số <br>Đơn hàng</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

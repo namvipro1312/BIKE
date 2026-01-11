@@ -1,0 +1,44 @@
+@model BIKE.Models.Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+    Layout = "_AdminLayout";
+}
+
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Xác nhận xóa sản phẩm</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-warning">
+            <strong>Cảnh báo!</strong> Bạn có chắc chắn muốn xóa sản phẩm này không? Hành động này không thể hoàn tác.
+        </div>
+
+        <dl class="row">
+            <dt class="col-sm-3">Tên sản phẩm:</dt>
+            <dd class="col-sm-9">@Model.ProductName</dd>
+
+            <dt class="col-sm-3">Biển số:</dt>
+            <dd class="col-sm-9">@Model.LicensePlate</dd>
+
+            <dt class="col-sm-3">Hãng:</dt>
+            <dd class="col-sm-9">@(Model.Brand?.BrandName ?? "N/A")</dd>
+
+            <dt class="col-sm-3">Loại:</dt>
+            <dd class="col-sm-9">@(Model.ProductCategory?.CategoryName ?? "N/A")</dd>
+
+            <dt class="col-sm-3">Giá/ngày:</dt>
+            <dd class="col-sm-9">@((Model.PricePerDay ?? 0).ToString("N0")) đ</dd>
+        </dl>
+
+        <form asp-area="Admin" asp-controller="Admin" asp-action="DeleteProduct" method="post" class="d-inline">
+            <input type="hidden" name="id" value="@Model.ProductID" />
+            <div class="d-flex justify-content-end">
+                <a asp-area="Admin" asp-controller="Admin" asp-action="Products" class="btn btn-secondary me-2">Hủy</a>
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Xác nhận xóa
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+

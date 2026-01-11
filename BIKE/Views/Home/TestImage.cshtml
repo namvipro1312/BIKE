@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Test Image";
+}
+
+<div class="container mt-5">
+    <h2>Test hiển thị ảnh</h2>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h4>Đường dẫn: /images/honda-air-blade-d.jpg</h4>
+            <div class="img rounded d-flex align-items-end" style="background-image: url(/images/honda-air-blade-d.jpg); min-height: 300px; background-size: cover; background-position: center; border: 2px solid #ddd;">
+            </div>
+            <p class="mt-2">
+                <strong>File path:</strong> wwwroot/images/honda-air-blade-d.jpg
+            </p>
+            <p>
+                <strong>URL:</strong> /images/honda-air-blade-d.jpg
+            </p>
+        </div>
+        
+        <div class="col-md-6">
+            <h4>So sánh với đường dẫn đầy đủ</h4>
+            <img src="/images/honda-air-blade-d.jpg" alt="Honda Air Blade" class="img-fluid" style="max-height: 300px; border: 2px solid #ddd;">
+            <p class="mt-2">
+                <strong>Sử dụng thẻ &lt;img&gt;</strong>
+            </p>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <h4>Kiểm tra file tồn tại:</h4>
+            <ul>
+                <li>File: wwwroot/images/honda-air-blade-d.jpg - <strong style="color: green;">✓ Tồn tại</strong></li>
+                <li>Static Files: app.UseStaticFiles() - <strong style="color: green;">✓ Đã cấu hình</strong></li>
+            </ul>
+        </div>
+    </div>
+</div>

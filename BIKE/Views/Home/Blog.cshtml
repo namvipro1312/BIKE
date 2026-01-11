@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Blog";
+}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url(/images/blog/baiviet.jpg);" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs"><span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span> <span>Blog <i class="ion-ios-arrow-forward"></i></span></p>
+                <h1 class="mb-3 bread">Blog</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        @if (ViewBag.Error != null)
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="alert alert-danger">
+                        <strong>Lỗi:</strong> @ViewBag.Error
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Blog</span>
+                <h2>Recent Blog</h2>
+            </div>
+        </div>
+        @if (ViewBag.Blogs != null && ((List<BIKE.Models.Blog>)ViewBag.Blogs).Any())
+        {
+            <div class="row d-flex">
+                @foreach (var blog in (List<BIKE.Models.Blog>)ViewBag.Blogs)
+                {
+                    <div class="col-md-4 d-flex ftco-animate mb-4">
+                        <div class="blog-entry justify-content-end">
+                            <a asp-controller="Home" asp-action="BlogDetail" asp-route-id="@blog.BlogID" class="block-20" style="background-image: url(@(!string.IsNullOrEmpty(blog.Thumbnail) ? blog.Thumbnail : "/assets/images/image_1.jpg"));">
+                            </a>
+                            <div class="text pt-4">
+                                <div class="meta mb-3">
+                                    <div><a href="#">@(blog.PostedDate?.ToString("dd.MM.yyyy") ?? "N/A")</a></div>
+                                    <div><a href="#">Admin</a></div>
+                                    <div><a href="#" class="meta-chat"><span class="icon-chat"></span> @(blog.BlogComments?.Count ?? 0)</a></div>
+                                </div>
+                                <h3 class="heading mt-2"><a asp-controller="Home" asp-action="BlogDetail" asp-route-id="@blog.BlogID">@blog.Title</a></h3>
+                                @if (!string.IsNullOrEmpty(blog.Summary))
+                                {
+                                    <p>@(blog.Summary.Length > 100 ? blog.Summary.Substring(0, 100) + "..." : blog.Summary)</p>
+                                }
+                                <p><a asp-controller="Home" asp-action="BlogDetail" asp-route-id="@blog.BlogID" class="btn btn-primary">Đọc thêm</a></p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            @if (ViewBag.TotalPages > 1)
+            {
+                <div class="row mt-5">
+                    <div class="col text-center">
+                        <div class="block-27">
+                            <ul>
+                                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                                {
+                                    <li class="@(i == ViewBag.CurrentPage ? "active" : "")">
+                                        <a asp-controller="Home" asp-action="Blog" asp-route-page="@i">@i</a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center py-5">
+                    <div class="alert alert-info">
+                        <h4>Chưa có bài viết nào</h4>
+                        <p>Hiện tại chưa có bài viết blog nào được xuất bản. Vui lòng quay lại sau!</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+
+

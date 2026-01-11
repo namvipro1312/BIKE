@@ -1,0 +1,92 @@
+@{
+    ViewData["Title"] = "Kiểm tra Product Brand";
+}
+
+<div class="container mt-5">
+    <h2>Kiểm tra cấu trúc bảng Product Brand</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            <strong>Lỗi:</strong> @ViewBag.Error
+        </div>
+    }
+
+    @if (ViewBag.BrandTables != null)
+    {
+        <div class="mt-4">
+            <h3>Các bảng Brand tìm thấy:</h3>
+            <ul>
+                @foreach (string table in ViewBag.BrandTables)
+                {
+                    <li><strong>@table</strong></li>
+                }
+            </ul>
+        </div>
+
+        @if (ViewBag.TableName != null)
+        {
+            <div class="mt-4">
+                <h3>Cấu trúc bảng: <strong>@ViewBag.TableName</strong></h3>
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Tên cột</th>
+                            <th>Kiểu dữ liệu</th>
+                            <th>Độ dài tối đa</th>
+                            <th>Cho phép NULL</th>
+                            <th>Giá trị mặc định</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var col in ViewBag.Columns)
+                        {
+                            <tr>
+                                <td><strong>@col.ColumnName</strong></td>
+                                <td>@col.DataType</td>
+                                <td>@(col.MaxLength?.ToString() ?? "N/A")</td>
+                                <td>@col.IsNullable</td>
+                                <td>@(col.DefaultValue ?? "N/A")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+
+    @if (ViewBag.ProductBrandColumns != null && ((List<dynamic>)ViewBag.ProductBrandColumns).Any())
+    {
+        <div class="mt-4">
+            <h3>Các cột liên quan đến Brand trong bảng tb_Product:</h3>
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Tên cột</th>
+                        <th>Kiểu dữ liệu</th>
+                        <th>Độ dài tối đa</th>
+                        <th>Cho phép NULL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var col in ViewBag.ProductBrandColumns)
+                    {
+                        <tr>
+                            <td><strong>@col.ColumnName</strong></td>
+                            <td>@col.DataType</td>
+                            <td>@(col.MaxLength?.ToString() ?? "N/A")</td>
+                            <td>@col.IsNullable</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (ViewBag.ProductBrandColumns != null)
+    {
+        <div class="mt-4 alert alert-info">
+            <p>Không tìm thấy cột nào liên quan đến Brand trong bảng tb_Product.</p>
+        </div>
+    }
+</div>
+

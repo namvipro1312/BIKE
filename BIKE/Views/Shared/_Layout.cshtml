@@ -1,0 +1,781 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Carbook - Free Bootstrap 4 Template by Colorlib</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/assets/css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="~/assets/css/animate.css">
+
+    <link rel="stylesheet" href="~/assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/assets/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="~/assets/css/magnific-popup.css">
+
+    <link rel="stylesheet" href="~/assets/css/aos.css">
+
+    <link rel="stylesheet" href="~/assets/css/ionicons.min.css">
+
+    <link rel="stylesheet" href="~/assets/css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="~/assets/css/jquery.timepicker.css">
+
+
+    <link rel="stylesheet" href="~/assets/css/flaticon.css">
+    <link rel="stylesheet" href="~/assets/css/icomoon.css">
+    <link rel="stylesheet" href="~/assets/css/style.css">
+    <link rel="stylesheet" href="~/css/custom-typography.css">
+    
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">Moto<span>Go</span></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span> Danh mục
+            </button>
+
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                @{
+                    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+                }
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item @(currentAction == "Index" ? "active" : "")">
+                        <a asp-controller="Home" asp-action="Index" class="nav-link">Trang Chủ</a>
+                    </li>
+                    <li class="nav-item @(currentAction == "About" ? "active" : "")">
+                        <a asp-controller="Home" asp-action="About" class="nav-link">Giới Thiệu</a>
+                    </li>
+                    <li class="nav-item @(currentAction == "Services" ? "active" : "")">
+                        <a asp-controller="Home" asp-action="Services" class="nav-link">Dịch Vụ</a>
+                    </li>
+                    <li class="nav-item @(currentAction == "Pricing" ? "active" : "")">
+                        <a asp-controller="Home" asp-action="Pricing" class="nav-link">Bảng Giá</a>
+                    </li>
+                    <li class="nav-item @(currentAction == "Cars" ? "active" : "")">
+                        <a asp-controller="Home" asp-action="Cars" class="nav-link">Xe Máy</a>
+                    </li>
+                    <li class="nav-item @(currentAction == "Blog" ? "active" : "")">
+                        <a asp-controller="Home" asp-action="Blog" class="nav-link">Bài Viết</a>
+                    </li>
+                    <li class="nav-item @(currentAction == "Contact" ? "active" : "")">
+                        <a asp-controller="Home" asp-action="Contact" class="nav-link">Liên Hệ</a>
+                    </li>
+                </ul>
+                <div class="ml-auto d-flex align-items-center">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        var userName = User.Identity.Name ?? "Người dùng";
+                        var userInitial = !string.IsNullOrEmpty(userName) ? userName.Substring(0, 1).ToUpper() : "U";
+                        <div class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle d-flex align-items-center" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="padding: 0.5rem 1rem;">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mr-2" style="width: 32px; height: 32px; font-size: 14px; font-weight: bold;">
+                                        @userInitial
+                                    </div>
+                                    <span class="d-none d-md-inline" style="font-size: 14px;">@userName</span>
+                                </div>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown" style="min-width: 220px;">
+                                <div class="dropdown-header">
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mr-2" style="width: 40px; height: 40px; font-size: 16px; font-weight: bold;">
+                                            @userInitial
+                                        </div>
+                                        <div>
+                                            <strong>@userName</strong>
+                                            @if (User.IsInRole("Admin"))
+                                            {
+                                                <br><small class="text-muted">Quản trị viên</small>
+                                            }
+                                            else
+                                            {
+                                                <br><small class="text-muted">Khách hàng</small>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" asp-controller="Account" asp-action="Profile">
+                                    <i class="icon-user mr-2"></i> Thông tin tài khoản
+                                </a>
+                                <a class="dropdown-item" asp-controller="Rental" asp-action="MyRentals">
+                                    <i class="icon-calendar mr-2"></i> Lịch sử đặt xe
+                                </a>
+                                <a class="dropdown-item" asp-controller="Rental" asp-action="MyRentals">
+                                    <i class="icon-bag mr-2"></i> Đơn hàng của tôi
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline" id="logoutForm">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="dropdown-item">
+                                        <i class="icon-sign-out mr-2"></i> Đăng xuất
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle d-flex align-items-center" id="accountDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="padding: 0.5rem 1rem;">
+                                <i class="icon-user" style="font-size: 24px;"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="accountDropdown" style="min-width: 200px;">
+                                <h6 class="dropdown-header">Tài khoản</h6>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" onclick="(function(e) { e.preventDefault(); $('#accountDropdown').dropdown('hide'); setTimeout(function() { $('#loginModal').modal('show'); }, 100); })(event);">
+                                    <i class="icon-log-in mr-2"></i> Đăng nhập
+                                </a>
+                                <a class="dropdown-item" href="#" onclick="(function(e) { e.preventDefault(); $('#accountDropdown').dropdown('hide'); setTimeout(function() { $('#registerModal').modal('show'); }, 100); })(event);">
+                                    <i class="icon-person-add mr-2"></i> Đăng ký
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- END nav -->
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header" style="background: #17a2b8; color: white;">
+                    <h5 class="modal-title" id="loginModalLabel">
+                        <i class="ion-ios-person"></i> Đăng nhập
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: white; opacity: 1;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="loginAlert"></div>
+                    <form id="loginForm">
+                        @Html.AntiForgeryToken()
+                        <div class="form-group">
+                            <label>Email hoặc Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="text" name="EmailOrPhone" id="loginEmailOrPhone" class="form-control" placeholder="Nhập email hoặc số điện thoại" required>
+                            <small class="form-text text-muted" id="loginEmailOrPhoneError"></small>
+                        </div>
+                        <div class="form-group">
+                            <label>Mật khẩu <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="password" name="Password" id="loginPassword" class="form-control" placeholder="Nhập mật khẩu" required>
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword" style="border-left: 0;">
+                                        <i class="ion-ios-eye" id="togglePasswordIcon"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <small class="form-text text-muted" id="loginPasswordError"></small>
+                        </div>
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" name="RememberMe" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">Ghi nhớ đăng nhập</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+                                <span class="spinner-border spinner-border-sm d-none" id="loginSpinner" role="status" aria-hidden="true"></span>
+                                <i class="ion-ios-log-in" id="loginIcon"></i> <span id="loginBtnText">Đăng nhập</span>
+                            </button>
+                        </div>
+                        <div class="text-center">
+                            <p>Chưa có tài khoản? <a href="#" data-dismiss="modal" data-toggle="modal" data-target="#registerModal">Đăng ký ngay</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" role="dialog" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header" style="background: #28a745; color: white;">
+                    <h5 class="modal-title" id="registerModalLabel">
+                        <i class="ion-ios-person-add"></i> Đăng ký tài khoản
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: white; opacity: 1;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="registerAlert"></div>
+                    <form id="registerForm">
+                        @Html.AntiForgeryToken()
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Họ và tên <span class="text-danger">*</span></label>
+                                    <input type="text" name="FullName" id="registerFullName" class="form-control" placeholder="Nhập họ và tên" required minlength="2" maxlength="100">
+                                    <small class="form-text text-muted" id="registerFullNameError"></small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Số điện thoại <span class="text-danger">*</span></label>
+                                    <input type="text" name="Phone" id="registerPhone" class="form-control" placeholder="Nhập số điện thoại" required pattern="[0-9]{10,11}">
+                                    <small class="form-text text-muted" id="registerPhoneError">Ví dụ: 0912345678</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" name="Email" id="registerEmail" class="form-control" placeholder="Nhập email (tùy chọn)" maxlength="100">
+                                    <small class="form-text text-muted" id="registerEmailError"></small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Giới tính</label>
+                                    <select name="Gender" class="form-control">
+                                        <option value="">-- Chọn giới tính --</option>
+                                        <option value="Nam">Nam</option>
+                                        <option value="Nữ">Nữ</option>
+                                        <option value="Khác">Khác</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Ngày sinh</label>
+                                    <input type="date" name="BirthDate" id="registerBirthDate" class="form-control" max="@DateTime.Now.AddYears(-18).ToString("yyyy-MM-dd")">
+                                    <small class="form-text text-muted">Phải từ 18 tuổi trở lên</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Địa chỉ</label>
+                                    <input type="text" name="Address" class="form-control" placeholder="Nhập địa chỉ" maxlength="255">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Mật khẩu <span class="text-danger">*</span></label>
+                                    <input type="password" name="Password" id="registerPassword" class="form-control" placeholder="Tối thiểu 6 ký tự" required minlength="6" maxlength="255">
+                                    <small class="form-text text-muted" id="registerPasswordError"></small>
+                                    <div class="password-strength mt-2" id="passwordStrength" style="display: none;">
+                                        <div class="progress" style="height: 5px;">
+                                            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                        </div>
+                                        <small class="text-muted" id="passwordStrengthText"></small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                                    <input type="password" name="ConfirmPassword" id="registerConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" required>
+                                    <small class="form-text text-muted" id="registerConfirmPasswordError"></small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success btn-block" id="registerSubmitBtn">
+                                <span class="spinner-border spinner-border-sm d-none" id="registerSpinner" role="status" aria-hidden="true"></span>
+                                <i class="ion-ios-checkmark-circle" id="registerIcon"></i> <span id="registerBtnText">Đăng ký</span>
+                            </button>
+                        </div>
+                        <div class="text-center">
+                            <p>Đã có tài khoản? <a href="#" data-dismiss="modal" data-toggle="modal" data-target="#loginModal">Đăng nhập ngay</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@RenderBody();
+
+    <footer class="ftco-footer ftco-bg-dark ftco-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md">
+                    <div class="ftco-footer-widget mb-4">
+                        <h2 class="ftco-heading-2"><a href="#" class="logo">Moto<span>go</span></a></h2>
+                        <p>
+                            Phượt xe máy là cách tuyệt vời để khám phá thiên nhiên, thử thách bản thân và tận hưởng cảm giác tự do.
+                        </p>
+                        <ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-5">
+                            <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md">
+                    <div class="ftco-footer-widget mb-4 ml-md-5">
+                        <h2 class="ftco-heading-2">Thông Tin</h2>
+                        <ul class="list-unstyled">
+                            <li><a asp-controller="Home" asp-action="About" class="py-2 d-block">Giới Thiệu</a></li>
+                            <li><a asp-controller="Home" asp-action="Services" class="py-2 d-block">Dịch Vụ</a></li>
+                            <li><a asp-controller="Home" asp-action="Blog" class="py-2 d-block">Bài Viết</a></li>
+                            <li><a asp-controller="Home" asp-action="Cars" class="py-2 d-block">Xe Máy</a></li>
+                            <li><a asp-controller="Home" asp-action="Contact" class="py-2 d-block">Liên Hệ</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md">
+                    <div class="ftco-footer-widget mb-4">
+                        <h2 class="ftco-heading-2">Hỗ Trợ </h2>
+                        <ul class="list-unstyled">
+                            <li><a asp-controller="Home" asp-action="Contact" class="py-2 d-block">FAQ</a></li>
+                            <li><a asp-controller="Home" asp-action="Contact" class="py-2 d-block">Thanh Toán</a></li>
+                            <li><a asp-controller="Home" asp-action="Contact" class="py-2 d-block">Chính Sách</a></li>
+                            <li><a asp-controller="Home" asp-action="Contact" class="py-2 d-block">Liên Hệ Với Chúng Tôi</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md">
+                    <div class="ftco-footer-widget mb-4">
+                        <h2 class="ftco-heading-2">Địa Chỉ</h2>
+                        <div class="block-23 mb-3">
+                            <ul>
+                                <li><span class="icon icon-map-marker"></span><span class="text">182 Lê Duẩn,Phường Trường Vinh ,Tỉnh Nghệ An</span></li>
+                                <li><a href="#"><span class="icon icon-phone"></span><span class="text">+84 976 614 310 </span></a></li>
+                                <li><a href="#"><span class="icon icon-envelope"></span><span class="text">motogo@gmail.com</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 text-center">
+
+                    <p>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart color-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">NAM64K1</a>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- loader -->
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" /><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00" /></svg></div>
+
+
+    <script src="~/assets/js/jquery.min.js"></script>
+    <script src="~/assets/js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="~/assets/js/popper.min.js"></script>
+    <script src="~/assets/js/bootstrap.min.js"></script>
+    <script src="~/assets/js/jquery.easing.1.3.js"></script>
+    <script src="~/assets/js/jquery.waypoints.min.js"></script>
+    <script src="~/assets/js/jquery.stellar.min.js"></script>
+    <script src="~/assets/js/owl.carousel.min.js"></script>
+    <script src="~/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/assets/js/aos.js"></script>
+    <script src="~/assets/js/jquery.animateNumber.min.js"></script>
+    <script src="~/assets/js/bootstrap-datepicker.js"></script>
+    <script src="~/assets/js/jquery.timepicker.min.js"></script>
+    <script src="~/assets/js/scrollax.min.js"></script>
+    <script src="~/assets/js/main.js"></script>
+    
+    @* Only load Google Maps API on Contact page *@
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var currentActionForMap = ViewContext.RouteData.Values["action"]?.ToString();
+    }
+    @if (currentController == "Home" && currentActionForMap == "Contact")
+    {
+        <script src="~/assets/js/google-map.js"></script>
+        <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&callback=initMap"></script>
+    }
+
+    <script>
+        // Login Form Handler
+        $(document).ready(function() {
+            // Define regex patterns to avoid Razor parser issues with brackets
+            var emailRegexPattern = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+            var phoneRegexPattern = /^[0-9]{10,11}$/;
+            
+            // Store redirect URL when opening login modal from "Đặt xe ngay" button
+            var redirectUrl = null;
+            $(document).on('click', '[data-toggle="modal"][data-target="#loginModal"][data-redirect-url]', function(e) {
+                e.preventDefault();
+                redirectUrl = $(this).data('redirect-url');
+                // Store in localStorage as backup
+                if (redirectUrl) {
+                    localStorage.setItem('loginRedirectUrl', redirectUrl);
+                }
+                // Open modal
+                $('#loginModal').modal('show');
+            });
+            
+            // Also handle direct clicks on buttons with data-redirect-url
+            $(document).on('click', 'a[data-redirect-url]', function(e) {
+                if ($(this).data('target') === '#loginModal') {
+                    e.preventDefault();
+                    redirectUrl = $(this).data('redirect-url');
+                    if (redirectUrl) {
+                        localStorage.setItem('loginRedirectUrl', redirectUrl);
+                    }
+                    $('#loginModal').modal('show');
+                }
+            });
+            
+            // Reset alerts when modal is shown
+            $('#loginModal').on('show.bs.modal', function(e) {
+                $('#loginAlert').html('');
+                $('#loginForm')[0].reset();
+                $('#loginEmailOrPhoneError').text('');
+                $('#loginPasswordError').text('');
+                $('#loginSubmitBtn').prop('disabled', false);
+                $('#loginSpinner').addClass('d-none');
+                $('#loginIcon').removeClass('d-none');
+                $('#loginBtnText').text('Đăng nhập');
+                $('.dropdown-menu').removeClass('show');
+                
+                // Reset password visibility to hidden
+                $('#loginPassword').attr('type', 'password');
+                $('#togglePasswordIcon').removeClass('ion-ios-eye-off').addClass('ion-ios-eye');
+                
+                // Check if opened from a button with redirect URL
+                var button = $(e.relatedTarget);
+                if (button.length && button.data('redirect-url')) {
+                    redirectUrl = button.data('redirect-url');
+                    localStorage.setItem('loginRedirectUrl', redirectUrl);
+                } else {
+                    // Try to get from localStorage
+                    redirectUrl = localStorage.getItem('loginRedirectUrl');
+                }
+            });
+
+            // Toggle password visibility
+            $('#togglePassword').on('click', function() {
+                var passwordInput = $('#loginPassword');
+                var passwordIcon = $('#togglePasswordIcon');
+                
+                if (passwordInput.attr('type') === 'password') {
+                    passwordInput.attr('type', 'text');
+                    passwordIcon.removeClass('ion-ios-eye').addClass('ion-ios-eye-off');
+                } else {
+                    passwordInput.attr('type', 'password');
+                    passwordIcon.removeClass('ion-ios-eye-off').addClass('ion-ios-eye');
+                }
+            });
+
+            // Store redirect URL when opening register modal from "Đặt xe ngay" button
+            $(document).on('click', '[data-toggle="modal"][data-target="#registerModal"][data-redirect-url]', function(e) {
+                e.preventDefault();
+                redirectUrl = $(this).data('redirect-url');
+                if (redirectUrl) {
+                    localStorage.setItem('loginRedirectUrl', redirectUrl);
+                }
+                // Open modal
+                $('#registerModal').modal('show');
+            });
+            
+            $('#registerModal').on('show.bs.modal', function(e) {
+                $('#registerAlert').html('');
+                $('#registerForm')[0].reset();
+                $('.form-text.text-danger').text('');
+                $('#passwordStrength').hide();
+                $('#registerSubmitBtn').prop('disabled', false);
+                $('#registerSpinner').addClass('d-none');
+                $('#registerIcon').removeClass('d-none');
+                $('#registerBtnText').text('Đăng ký');
+                $('.dropdown-menu').removeClass('show');
+                
+                // Check if opened from a button with redirect URL
+                var button = $(e.relatedTarget);
+                if (button.length && button.data('redirect-url')) {
+                    redirectUrl = button.data('redirect-url');
+                    localStorage.setItem('loginRedirectUrl', redirectUrl);
+                } else {
+                    // Try to get from localStorage
+                    redirectUrl = localStorage.getItem('loginRedirectUrl');
+                }
+            });
+
+            // Client-side validation for login
+            $('#loginEmailOrPhone').on('blur', function() {
+                var value = $(this).val().trim();
+                if (value === '') {
+                    $('#loginEmailOrPhoneError').text('Vui lòng nhập email hoặc số điện thoại').addClass('text-danger');
+                } else {
+                    $('#loginEmailOrPhoneError').text('').removeClass('text-danger');
+                }
+            });
+
+            $('#loginPassword').on('blur', function() {
+                var value = $(this).val();
+                if (value === '') {
+                    $('#loginPasswordError').text('Vui lòng nhập mật khẩu').addClass('text-danger');
+                } else if (value.length < 6) {
+                    $('#loginPasswordError').text('Mật khẩu phải có ít nhất 6 ký tự').addClass('text-danger');
+                } else {
+                    $('#loginPasswordError').text('').removeClass('text-danger');
+                }
+            });
+
+            // Client-side validation for register
+            $('#registerPhone').on('blur', function() {
+                var value = $(this).val().trim();
+                if (value === '') {
+                    $('#registerPhoneError').text('Vui lòng nhập số điện thoại').addClass('text-danger');
+                } else if (!phoneRegexPattern.test(value)) {
+                    $('#registerPhoneError').text('Số điện thoại phải có 10-11 chữ số').addClass('text-danger');
+                } else {
+                    $('#registerPhoneError').text('Ví dụ: 0912345678').removeClass('text-danger');
+                }
+            });
+
+            $('#registerEmail').on('blur', function() {
+                var value = $(this).val().trim();
+                if (value !== '') {
+                    if (!emailRegexPattern.test(value)) {
+                        $('#registerEmailError').text('Email không hợp lệ').addClass('text-danger');
+                    } else {
+                        $('#registerEmailError').text('').removeClass('text-danger');
+                    }
+                } else {
+                    $('#registerEmailError').text('').removeClass('text-danger');
+                }
+            });
+
+            // Password strength indicator
+            $('#registerPassword').on('input', function() {
+                var password = $(this).val();
+                if (password.length > 0) {
+                    $('#passwordStrength').show();
+                    var strength = 0;
+                    var strengthText = '';
+                    var strengthClass = '';
+
+                    if (password.length >= 6) strength++;
+                    if (password.length >= 8) strength++;
+                    if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+                    if (/[0-9]/.test(password)) strength++;
+                    if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+                    var percentage = (strength / 5) * 100;
+                    $('#passwordStrength .progress-bar').css('width', percentage + '%');
+
+                    if (strength <= 2) {
+                        strengthText = 'Mật khẩu yếu';
+                        strengthClass = 'bg-danger';
+                    } else if (strength <= 3) {
+                        strengthText = 'Mật khẩu trung bình';
+                        strengthClass = 'bg-warning';
+                    } else {
+                        strengthText = 'Mật khẩu mạnh';
+                        strengthClass = 'bg-success';
+                    }
+
+                    $('#passwordStrength .progress-bar').removeClass('bg-danger bg-warning bg-success').addClass(strengthClass);
+                    $('#passwordStrengthText').text(strengthText);
+                } else {
+                    $('#passwordStrength').hide();
+                }
+            });
+
+            $('#registerConfirmPassword').on('blur', function() {
+                var password = $('#registerPassword').val();
+                var confirmPassword = $(this).val();
+                if (confirmPassword !== password) {
+                    $('#registerConfirmPasswordError').text('Mật khẩu không khớp').addClass('text-danger');
+                } else {
+                    $('#registerConfirmPasswordError').text('').removeClass('text-danger');
+                }
+            });
+
+            $('#loginForm').on('submit', function(e) {
+                e.preventDefault();
+                $('#loginAlert').html('');
+                
+                // Client-side validation
+                var emailOrPhone = $('#loginEmailOrPhone').val().trim();
+                var password = $('#loginPassword').val();
+                
+                if (!emailOrPhone || !password) {
+                    $('#loginAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> Vui lòng điền đầy đủ thông tin<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    $('#loginAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> Mật khẩu phải có ít nhất 6 ký tự<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                    return;
+                }
+
+                // Show loading
+                $('#loginSubmitBtn').prop('disabled', true);
+                $('#loginSpinner').removeClass('d-none');
+                $('#loginIcon').addClass('d-none');
+                $('#loginBtnText').text('Đang xử lý...');
+
+                var formData = $(this).serialize();
+                
+                $.ajax({
+                    url: '@Url.Action("Login", "Account")',
+                    type: 'POST',
+                    data: formData,
+                    dataType: 'json',
+                    success: function(response) {
+                        $('#loginSubmitBtn').prop('disabled', false);
+                        $('#loginSpinner').addClass('d-none');
+                        $('#loginIcon').removeClass('d-none');
+                        $('#loginBtnText').text('Đăng nhập');
+                        
+                        if (response.success) {
+                            $('#loginAlert').html('<div class="alert alert-success alert-dismissible fade show"><i class="ion-ios-checkmark-circle"></i> ' + response.message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                            setTimeout(function() {
+                                $('#loginModal').modal('hide');
+                                
+                                // Phân quyền redirect theo role
+                                var userRole = response.role ? response.role.toString().trim() : '';
+                                
+                                // Debug: log để kiểm tra
+                                console.log('Login response:', response);
+                                console.log('User role:', userRole);
+                                console.log('Role type:', typeof userRole);
+                                
+                                // Nếu là Admin → redirect đến trang quản trị
+                                // Kiểm tra nhiều cách viết: Admin, admin, ADMIN
+                                if (userRole && (userRole === 'Admin' || userRole === 'admin' || userRole === 'ADMIN' || userRole.toLowerCase() === 'admin')) {
+                                    console.log('Redirecting admin to /Admin');
+                                    window.location.href = '/Admin';
+                                    return;
+                                }
+                                
+                                console.log('User is not admin, redirecting to customer page');
+                                
+                                // Nếu là Customer → kiểm tra redirect URL hoặc về trang chủ (Home/Index)
+                                // Check for redirect URL (ưu tiên redirect URL nếu có - ví dụ: đang ở trang Book, Checkout)
+                                var urlToRedirect = redirectUrl || localStorage.getItem('loginRedirectUrl');
+                                if (urlToRedirect) {
+                                    // Clear stored redirect URL
+                                    localStorage.removeItem('loginRedirectUrl');
+                                    redirectUrl = null;
+                                    // Redirect to the stored URL
+                                    window.location.href = urlToRedirect;
+                                } else {
+                                    // Default: redirect về trang chủ (Home/Index) cho Customer
+                                    window.location.href = '/';
+                                }
+                            }, 1000);
+                        } else {
+                            $('#loginAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> ' + response.message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                        }
+                    },
+                    error: function(xhr) {
+                        $('#loginSubmitBtn').prop('disabled', false);
+                        $('#loginSpinner').addClass('d-none');
+                        $('#loginIcon').removeClass('d-none');
+                        $('#loginBtnText').text('Đăng nhập');
+                        
+                        var message = 'Đã xảy ra lỗi. Vui lòng thử lại.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            message = xhr.responseJSON.message;
+                        }
+                        $('#loginAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> ' + message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                    }
+                });
+            });
+
+            // Register Form Handler
+            $('#registerForm').on('submit', function(e) {
+                e.preventDefault();
+                $('#registerAlert').html('');
+                
+                // Client-side validation
+                var fullName = $('#registerFullName').val().trim();
+                var phone = $('#registerPhone').val().trim();
+                var email = $('#registerEmail').val().trim();
+                var password = $('#registerPassword').val();
+                var confirmPassword = $('#registerConfirmPassword').val();
+                
+                if (!fullName || fullName.length < 2) {
+                    $('#registerAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> Họ và tên phải có ít nhất 2 ký tự<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                    return;
+                }
+
+                if (!phone || !phoneRegexPattern.test(phone)) {
+                    $('#registerAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> Số điện thoại không hợp lệ (10-11 chữ số)<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                    return;
+                }
+
+                if (email && !emailRegexPattern.test(email)) {
+                    $('#registerAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> Email không hợp lệ<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                    return;
+                }
+
+                if (!password || password.length < 6) {
+                    $('#registerAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> Mật khẩu phải có ít nhất 6 ký tự<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    $('#registerAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> Mật khẩu và xác nhận mật khẩu không khớp<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                    return;
+                }
+
+                // Show loading
+                $('#registerSubmitBtn').prop('disabled', true);
+                $('#registerSpinner').removeClass('d-none');
+                $('#registerIcon').addClass('d-none');
+                $('#registerBtnText').text('Đang xử lý...');
+
+                var formData = $(this).serialize();
+                
+                $.ajax({
+                    url: '@Url.Action("Register", "Account")',
+                    type: 'POST',
+                    data: formData,
+                    dataType: 'json',
+                    success: function(response) {
+                        $('#registerSubmitBtn').prop('disabled', false);
+                        $('#registerSpinner').addClass('d-none');
+                        $('#registerIcon').removeClass('d-none');
+                        $('#registerBtnText').text('Đăng ký');
+                        
+                        if (response.success) {
+                            $('#registerAlert').html('<div class="alert alert-success alert-dismissible fade show"><i class="ion-ios-checkmark-circle"></i> ' + response.message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                            setTimeout(function() {
+                                $('#registerModal').modal('hide');
+                                $('#loginModal').modal('show');
+                            }, 1500);
+                        } else {
+                            $('#registerAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> ' + response.message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                        }
+                    },
+                    error: function(xhr) {
+                        $('#registerSubmitBtn').prop('disabled', false);
+                        $('#registerSpinner').addClass('d-none');
+                        $('#registerIcon').removeClass('d-none');
+                        $('#registerBtnText').text('Đăng ký');
+                        
+                        var message = 'Đã xảy ra lỗi. Vui lòng thử lại.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            message = xhr.responseJSON.message;
+                        }
+                        $('#registerAlert').html('<div class="alert alert-danger alert-dismissible fade show"><i class="ion-ios-close-circle"></i> ' + message + '<button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
+                    }
+                });
+            });
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

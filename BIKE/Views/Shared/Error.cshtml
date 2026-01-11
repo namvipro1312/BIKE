@@ -1,0 +1,53 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Lỗi";
+}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/assets/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span>Lỗi <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-3 bread">Đã xảy ra lỗi</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <div class="card">
+                    <div class="card-body py-5">
+                        <i class="ion-ios-close-circle" style="font-size: 80px; color: #dc3545;"></i>
+                        <h2 class="mt-4 text-danger">Đã xảy ra lỗi</h2>
+                        <p class="text-muted mb-4">
+                            Rất xin lỗi, đã có lỗi xảy ra khi xử lý yêu cầu của bạn. Vui lòng thử lại sau hoặc liên hệ với chúng tôi nếu vấn đề vẫn tiếp tục.
+                        </p>
+                        
+                        @if (Model.ShowRequestId)
+                        {
+                            <div class="alert alert-info">
+                                <strong>Mã lỗi:</strong> <code>@Model.RequestId</code>
+                            </div>
+                        }
+
+                        <div class="mt-4">
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">
+                                <i class="ion-ios-home"></i> Về trang chủ
+                            </a>
+                            <a asp-controller="Home" asp-action="Contact" class="btn btn-secondary btn-lg ml-2">
+                                <i class="ion-ios-mail"></i> Liên hệ hỗ trợ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

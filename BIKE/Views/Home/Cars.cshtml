@@ -1,0 +1,181 @@
+@{
+    ViewData["Title"] = "Bike";
+}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url(/assets/images/blog6.jpg);" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs"><span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span> <span>Danh sách xe <i class="ion-ios-arrow-forward"></i></span></p>
+                <h1 class="mb-3 bread">Danh sách xe</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-no-pt bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12 heading-section text-center ftco-animate mb-5">
+                <span class="subheading">Dịch vụ của chúng tôi</span>
+                <h2 class="mb-2">Xe nổi bật</h2>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form method="get" asp-controller="Home" asp-action="Cars" class="row">
+                            <div class="col-md-3 mb-2">
+                                <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control" placeholder="Tìm kiếm xe...">
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <select name="categoryId" class="form-control">
+                                    <option value="">Tất cả hãng</option>
+                                    @if (ViewBag.Categories != null)
+                                    {
+                                        @foreach (var category in (List<BIKE.Models.ProductCategory>)ViewBag.Categories)
+                                        {
+                                            <option value="@category.ProductCategoryID" selected="@(ViewBag.CategoryId == category.ProductCategoryID)">@category.CategoryName</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                            @* Tạm thời ẩn Brand filter vì bảng ProductBrand có thể thiếu cột *@
+                            @* <div class="col-md-2 mb-2">
+                                <select name="brandId" class="form-control">
+                                    <option value="">Tất cả thương hiệu</option>
+                                    @if (ViewBag.Brands != null)
+                                    {
+                                        @foreach (var brand in (List<BIKE.Models.ProductBrand>)ViewBag.Brands)
+                                        {
+                                            <option value="@brand.BrandID" selected="@(ViewBag.BrandId == brand.BrandID)">@brand.BrandID</option>
+                                        }
+                                    }
+                                </select>
+                            </div> *@
+                            <div class="col-md-2 mb-2">
+                                <input type="number" name="minPrice" value="@ViewBag.MinPrice" class="form-control" placeholder="Giá tối thiểu" step="1000">
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <input type="number" name="maxPrice" value="@ViewBag.MaxPrice" class="form-control" placeholder="Giá tối đa" step="1000">
+                            </div>
+                            <div class="col-md-1 mb-2">
+                                <button type="submit" class="btn btn-primary btn-block">Tìm</button>
+                            </div>
+                        </form>
+                        <div class="row mt-2">
+                            <div class="col-md-12">
+                                <label class="mr-2">Sắp xếp:</label>
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Cars" asp-route-searchString="@ViewBag.SearchString" asp-route-categoryId="@ViewBag.CategoryId" asp-route-brandId="@ViewBag.BrandId" asp-route-minPrice="@ViewBag.MinPrice" asp-route-maxPrice="@ViewBag.MaxPrice" asp-route-sortBy="newest" class="btn btn-sm @(ViewBag.SortBy == "newest" || ViewBag.SortBy == null ? "btn-primary" : "btn-outline-primary")">Mới nhất</a>
+                                    <a asp-action="Cars" asp-route-searchString="@ViewBag.SearchString" asp-route-categoryId="@ViewBag.CategoryId" asp-route-brandId="@ViewBag.BrandId" asp-route-minPrice="@ViewBag.MinPrice" asp-route-maxPrice="@ViewBag.MaxPrice" asp-route-sortBy="price_asc" class="btn btn-sm @(ViewBag.SortBy == "price_asc" ? "btn-primary" : "btn-outline-primary")">Giá tăng</a>
+                                    <a asp-action="Cars" asp-route-searchString="@ViewBag.SearchString" asp-route-categoryId="@ViewBag.CategoryId" asp-route-brandId="@ViewBag.BrandId" asp-route-minPrice="@ViewBag.MinPrice" asp-route-maxPrice="@ViewBag.MaxPrice" asp-route-sortBy="price_desc" class="btn btn-sm @(ViewBag.SortBy == "price_desc" ? "btn-primary" : "btn-outline-primary")">Giá giảm</a>
+                                    <a asp-action="Cars" asp-route-searchString="@ViewBag.SearchString" asp-route-categoryId="@ViewBag.CategoryId" asp-route-brandId="@ViewBag.BrandId" asp-route-minPrice="@ViewBag.MinPrice" asp-route-maxPrice="@ViewBag.MaxPrice" asp-route-sortBy="name_asc" class="btn btn-sm @(ViewBag.SortBy == "name_asc" ? "btn-primary" : "btn-outline-primary")">Tên A-Z</a>
+                                </div>
+                                @if (ViewBag.Products != null)
+                                {
+                                    <span class="ml-3 text-muted">Tìm thấy @((ViewBag.Products as List<BIKE.Models.Product>)?.Count ?? 0) xe</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @{
+            var productsList = ViewBag.Products as List<BIKE.Models.Product> ?? new List<BIKE.Models.Product>();
+        }
+        @if (productsList != null && productsList.Any())
+        {
+            <div class="row">
+                @foreach (var product in productsList)
+                {
+                    // Chỉ dùng ảnh từ trường Image của Product
+                    var imageUrl = !string.IsNullOrEmpty(product.Image) ? product.Image : "/assets/images/car-1.jpg";
+                    <div class="col-md-4 mb-4">
+                        <div class="car-wrap rounded ftco-animate">
+                            <div class="img rounded d-flex align-items-end" style="background-image: url(@imageUrl);">
+                            </div>
+                            <div class="text">
+                                <h2 class="mb-0"><a asp-controller="Home" asp-action="Detail" asp-route-id="@product.ProductID">@product.ProductName</a></h2>
+                                <div class="d-flex mb-3">
+                                    <span class="cat">@(product.Brand?.BrandName ?? "Chưa xác định")</span>
+                                    <p class="price ml-auto">@((product.PricePerDay ?? 0).ToString("N0"))đ <span>/ngày</span></p>
+                                </div>
+                                <p class="d-flex mb-0 d-block">
+                                    @if (User.Identity?.IsAuthenticated == true)
+                                    {
+                                        @if (product.Status == "Có sẵn" || product.Status == "Available" || product.Status == "Sẵn sàng" || product.Status == "SanSang")
+                                        {
+                                            <a asp-controller="Rental" asp-action="Book" asp-route-productId="@product.ProductID" class="btn btn-primary py-2 mr-1">Đặt ngay</a>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-secondary py-2 mr-1" disabled>Không có sẵn</button>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <a href="#" class="btn btn-primary py-2 mr-1" data-toggle="modal" data-target="#loginModal" data-product-id="@product.ProductID" data-redirect-url="@Url.Action("Book", "Rental", new { productId = product.ProductID })">Đặt ngay</a>
+                                    }
+                                    <a asp-controller="Home" asp-action="Detail" asp-route-id="@product.ProductID" class="btn btn-secondary py-2 ml-1">Chi tiết</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            @if (ViewBag.TotalPages > 1)
+            {
+                <div class="row mt-5">
+                    <div class="col text-center">
+                        <div class="block-27">
+                            <ul>
+                                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                                {
+                                    <li class="@(i == ViewBag.CurrentPage ? "active" : "")">
+                                        <a asp-controller="Home" asp-action="Cars" asp-route-page="@i" asp-route-searchString="@ViewBag.SearchString" asp-route-categoryId="@ViewBag.CategoryId" asp-route-brandId="@ViewBag.BrandId" asp-route-minPrice="@ViewBag.MinPrice" asp-route-maxPrice="@ViewBag.MaxPrice" asp-route-sortBy="@ViewBag.SortBy">@i</a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center py-5">
+                    <div class="alert alert-info">
+                        <h4>Không tìm thấy xe nào</h4>
+                        @if (!string.IsNullOrEmpty(ViewBag.Message as string))
+                        {
+                            <p>@ViewBag.Message</p>
+                        }
+                        else
+                        {
+                            <p>Hiện tại không có xe nào phù hợp với tiêu chí tìm kiếm của bạn.</p>
+                        }
+                        <p class="mt-3">
+                            <a asp-action="Cars" class="btn btn-primary">Xem tất cả xe</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+        
+        @if (!string.IsNullOrEmpty(ViewBag.Error as string))
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="alert alert-danger">
+                        <strong>Lỗi:</strong> @ViewBag.Error
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,157 @@
+@using X.PagedList.Mvc.Core
+@model X.PagedList.IPagedList<BIKE.Models.Account>
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+    Layout = "_AdminLayout";
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-person-gear"></i> Quản lý tài khoản</h5>
+    </div>
+    <div class="card-body">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        
+        <form method="get" class="mb-3">
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <input type="text" name="searchString" class="form-control" placeholder="Tìm kiếm theo username, tên, email, số điện thoại..." value="@ViewBag.SearchString">
+                </div>
+                <div class="col-md-2 mb-2">
+                    <select name="roleFilter" class="form-select">
+                        <option value="">Tất cả vai trò</option>
+                        @if (ViewBag.Roles != null)
+                        {
+                            @foreach (var role in (List<string>)ViewBag.Roles)
+                            {
+                                var isSelected = ViewBag.RoleFilter != null && ViewBag.RoleFilter.ToString() == role;
+                                <option value="@role" selected="@isSelected">@role</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <select name="statusFilter" class="form-select">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="Active" selected="@(ViewBag.StatusFilter?.ToString() == "Active")">Đang hoạt động</option>
+                        <option value="Inactive" selected="@(ViewBag.StatusFilter?.ToString() == "Inactive")">Vô hiệu hóa</option>
+                    </select>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <button class="btn btn-primary w-100" type="submit">
+                        <i class="bi bi-search"></i> Tìm kiếm
+                    </button>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <a asp-area="Admin" asp-controller="Admin" asp-action="Accounts" class="btn btn-secondary w-100">
+                        <i class="bi bi-arrow-clockwise"></i> Làm mới
+                    </a>
+                </div>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Số điện thoại</th>
+                        <th>Vai trò</th>
+                        <th>Trạng thái</th>
+                        <th>Đăng nhập cuối</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.AccountID</td>
+                                <td><strong>@item.Username</strong></td>
+                                <td>@(item.FullName ?? "N/A")</td>
+                                <td>@(item.Email ?? "N/A")</td>
+                                <td>@(item.Phone ?? "N/A")</td>
+                                <td>
+                                    @if (item.Role != null)
+                                    {
+                                        <span class="badge bg-info">@item.Role.RoleName</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">N/A</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success">Đang hoạt động</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Vô hiệu hóa</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.LastLogin.HasValue)
+                                    {
+                                        @item.LastLogin.Value.ToString("dd/MM/yyyy HH:mm")
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Chưa đăng nhập</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-area="Admin" asp-controller="Admin" asp-action="EditAccount" asp-route-id="@item.AccountID" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-area="Admin" asp-controller="Admin" asp-action="ToggleAccountStatus" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.AccountID" />
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm @(item.IsActive ? "btn-warning" : "btn-success")" 
+                                                onclick="return confirm('Bạn có chắc chắn muốn @(item.IsActive ? "vô hiệu hóa" : "kích hoạt") tài khoản này?');">
+                                            <i class="bi bi-@(item.IsActive ? "x-circle" : "check-circle")"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center text-muted">Không có dữ liệu</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-center">
+            @Html.PagedListPager(Model, page => Url.Action("Accounts", new { area = "Admin", page, searchString = ViewBag.SearchString, roleFilter = ViewBag.RoleFilter, statusFilter = ViewBag.StatusFilter }),
+                new PagedListRenderOptions {
+                    LiElementClasses = new string[] { "page-item" },
+                    PageClasses = new string[] { "page-link" }
+                })
+        </div>
+    </div>
+</div>
+

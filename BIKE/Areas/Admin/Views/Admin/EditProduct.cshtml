@@ -1,0 +1,122 @@
+@model BIKE.Models.Product
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+    Layout = "_AdminLayout";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-pencil"></i> Chỉnh sửa sản phẩm</h5>
+    </div>
+    <div class="card-body">
+        <form asp-area="Admin" asp-controller="Admin" asp-action="EditProduct" method="post">
+            <input type="hidden" asp-for="ProductID" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ProductName" class="form-label">Tên sản phẩm</label>
+                    <input asp-for="ProductName" class="form-control" />
+                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="LicensePlate" class="form-label">Biển số</label>
+                    <input asp-for="LicensePlate" class="form-control" />
+                    <span asp-validation-for="LicensePlate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="BrandID" class="form-label">Hãng xe</label>
+                    <select asp-for="BrandID" class="form-select" asp-items="ViewBag.Brands">
+                        <option value="">-- Chọn hãng xe --</option>
+                    </select>
+                    <span asp-validation-for="BrandID" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="ProductCategoryID" class="form-label">Loại xe</label>
+                    <select asp-for="ProductCategoryID" class="form-select" asp-items="ViewBag.ProductCategories">
+                        <option value="">-- Chọn loại xe --</option>
+                    </select>
+                    <span asp-validation-for="ProductCategoryID" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Status" class="form-label">Trạng thái</label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="Sẵn sàng">Sẵn sàng</option>
+                        <option value="Chờ duyệt">Chờ duyệt</option>
+                        <option value="Đang thuê">Đang thuê</option>
+                        <option value="Bảo trì">Bảo trì</option>
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Color" class="form-label">Màu sắc</label>
+                    <input asp-for="Color" class="form-control" />
+                    <span asp-validation-for="Color" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="PricePerDay" class="form-label">Giá/ngày</label>
+                    <input asp-for="PricePerDay" class="form-control" type="number" step="1000" />
+                    <span asp-validation-for="PricePerDay" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Deposit" class="form-label">Tiền cọc</label>
+                    <input asp-for="Deposit" class="form-control" type="number" step="1000" />
+                    <span asp-validation-for="Deposit" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EngineCapacity" class="form-label">Dung tích động cơ (cc)</label>
+                    <input asp-for="EngineCapacity" class="form-control" type="number" />
+                    <span asp-validation-for="EngineCapacity" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ChassisNumber" class="form-label">Số khung</label>
+                    <input asp-for="ChassisNumber" class="form-control" />
+                    <span asp-validation-for="ChassisNumber" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Image" class="form-label">Hình ảnh (URL)</label>
+                <input asp-for="Image" class="form-control" />
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Mô tả</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <div class="form-check">
+                    <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                    <label asp-for="IsActive" class="form-check-label">Kích hoạt</label>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <a asp-area="Admin" asp-controller="Admin" asp-action="Products" class="btn btn-secondary me-2">Hủy</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Cập nhật
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

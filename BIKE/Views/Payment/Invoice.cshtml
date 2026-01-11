@@ -1,0 +1,300 @@
+@{
+    ViewData["Title"] = "Hóa đơn";
+}
+@model BIKE.Models.Order
+
+@{
+    var rentalDays = ViewBag.RentalDays as int? ?? 0;
+    var payment = ViewBag.Payment as BIKE.Models.Payment;
+    var qrCodeUrl = ViewBag.QrCodeUrl as string;
+    var isPaid = payment?.Status == true;
+}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/assets/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span><a asp-controller="Rental" asp-action="MyRentals">Đơn thuê của tôi <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span>Hóa đơn <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-3 bread">Hóa đơn thanh toán</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="ion-ios-checkmark-circle"></i> @TempData["SuccessMessage"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        <!-- Invoice Container -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card" id="invoiceContent">
+                    <div class="card-body p-5">
+                        <!-- Header -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h2 class="mb-0"><i class="ion-ios-bicycle"></i> BIKE RENTAL</h2>
+                                <p class="text-muted mb-0">Dịch vụ cho thuê xe máy</p>
+                                <p class="mb-0">
+                                    <small>Hotline: 1900 xxxx</small><br>
+                                    <small>Email: support@bikeshop.vn</small>
+                                </p>
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <h3 class="text-primary mb-2">HÓA ĐƠN</h3>
+                                <p class="mb-1"><strong>Mã đơn:</strong> @Model.OrderCode</p>
+                                <p class="mb-1"><strong>Ngày tạo:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+                                @if (isPaid)
+                                {
+                                    <span class="badge badge-success" style="font-size: 14px;">
+                                        <i class="ion-ios-checkmark-circle"></i> ĐÃ THANH TOÁN
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-warning" style="font-size: 14px;">
+                                        <i class="ion-ios-time"></i> CHỜ THANH TOÁN
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Customer Info -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h5 class="mb-3"><i class="ion-ios-person"></i> Thông tin khách hàng</h5>
+                                <p class="mb-1"><strong>Họ tên:</strong> @Model.CustomerName</p>
+                                <p class="mb-1"><strong>Số điện thoại:</strong> @Model.Phone</p>
+                                @if (!string.IsNullOrEmpty(Model.Address))
+                                {
+                                    <p class="mb-0"><strong>Địa chỉ:</strong> @Model.Address</p>
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="mb-3"><i class="ion-ios-calendar"></i> Thời gian thuê</h5>
+                                <p class="mb-1"><strong>Ngày nhận xe:</strong> @Model.RentDate.ToString("dd/MM/yyyy")</p>
+                                <p class="mb-1"><strong>Ngày trả xe:</strong> @Model.ReturnDate.ToString("dd/MM/yyyy")</p>
+                                <p class="mb-0"><strong>Số ngày thuê:</strong> <span class="badge badge-primary">@rentalDays ngày</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Order Details -->
+                        <div class="row mb-4">
+                            <div class="col-md-12">
+                                <h5 class="mb-3"><i class="ion-ios-bicycle"></i> Chi tiết xe thuê</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>Tên xe</th>
+                                                <th>Hãng</th>
+                                                <th>Biển số</th>
+                                                <th class="text-right">Giá/ngày</th>
+                                                <th class="text-center">Số ngày</th>
+                                                <th class="text-right">Thành tiền</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (Model.OrderDetails != null && Model.OrderDetails.Any())
+                                            {
+                                                @foreach (var detail in Model.OrderDetails)
+                                                {
+                                                    var detailTotal = (detail.UnitPrice ?? 0) * (detail.Quantity ?? 1);
+                                                    <tr>
+                                                        <td>@detail.Product.ProductName</td>
+                                                        <td>@(detail.Product.Brand?.BrandName ?? "N/A")</td>
+                                                        <td>@detail.Product.LicensePlate</td>
+                                                        <td class="text-right">@((detail.UnitPrice ?? 0).ToString("N0"))đ</td>
+                                                        <td class="text-center">@(detail.Quantity ?? 1)</td>
+                                                        <td class="text-right"><strong>@detailTotal.ToString("N0")đ</strong></td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Summary -->
+                        <div class="row mb-4">
+                            <div class="col-md-12">
+                                <div class="d-flex justify-content-end">
+                                    <div style="min-width: 300px;">
+                                        @{
+                                            var totalAmount = Model.TotalAmount ?? 0;
+                                            var depositAmount = Model.DepositAmount ?? 0;
+                                            var totalPayment = totalAmount + depositAmount;
+                                        }
+                                        <table class="table table-sm mb-0">
+                                            <tr>
+                                                <td style="width: 60%;"><strong>Tổng tiền thuê:</strong></td>
+                                                <td style="width: 40%;" class="text-right">@(totalAmount.ToString("N0"))đ</td>
+                                            </tr>
+                                            @if (depositAmount > 0)
+                                            {
+                                                <tr>
+                                                    <td><strong>Tiền đặt cọc:</strong></td>
+                                                    <td class="text-right text-warning">@(depositAmount.ToString("N0"))đ <small class="text-muted">(sẽ hoàn lại khi trả xe)</small></td>
+                                                </tr>
+                                            }
+                                            <tr class="table-primary">
+                                                <td><strong style="font-size: 18px;">TỔNG CỘNG:</strong></td>
+                                                <td class="text-right"><strong style="font-size: 18px; color: #01d28e;">@(totalPayment.ToString("N0"))đ</strong></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Information -->
+                        @if (payment != null)
+                        {
+                            <div class="row mb-4">
+                                <div class="col-md-12">
+                                    <h5 class="mb-3"><i class="ion-ios-cash"></i> Thông tin thanh toán</h5>
+                                    <div class="card border-@(isPaid ? "success" : "warning")">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-@(isPaid && !string.IsNullOrEmpty(qrCodeUrl) ? "8" : "12")">
+                                                    <p class="mb-2">
+                                                        <strong>Phương thức:</strong> 
+                                                        @(payment.PaymentMethod?.PaymentMethodName ?? "N/A")
+                                                    </p>
+                                                    <p class="mb-2">
+                                                        <strong>Ngày thanh toán:</strong> 
+                                                        @(payment.PaymentDate?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")
+                                                    </p>
+                                                    <p class="mb-2">
+                                                        <strong>Mã giao dịch:</strong> 
+                                                        <code>@(payment.TransactionCode ?? "N/A")</code>
+                                                    </p>
+                                                    <p class="mb-2">
+                                                        <strong>Số tiền:</strong> 
+                                                        <span class="text-@(isPaid ? "success" : "warning") font-weight-bold">
+                                                            @payment.Amount.ToString("N0")đ
+                                                        </span>
+                                                    </p>
+                                                    <p class="mb-0">
+                                                        <strong>Trạng thái:</strong> 
+                                                        @if (isPaid)
+                                                        {
+                                                            <span class="badge badge-success">
+                                                                <i class="ion-ios-checkmark-circle"></i> Đã thanh toán
+                                                            </span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="badge badge-warning">
+                                                                <i class="ion-ios-time"></i> Chờ thanh toán tại cửa hàng
+                                                            </span>
+                                                        }
+                                                    </p>
+                                                </div>
+                                                @if (isPaid && !string.IsNullOrEmpty(qrCodeUrl))
+                                                {
+                                                    <div class="col-md-4 text-center">
+                                                        <p class="mb-2"><small><strong>Mã QR thanh toán</strong></small></p>
+                                                        <img src="@qrCodeUrl" alt="QR Code" class="img-fluid" style="max-width: 200px; border: 1px solid #ddd; border-radius: 5px;">
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Notes -->
+                        @if (!string.IsNullOrEmpty(Model.Note))
+                        {
+                            <div class="row mb-4">
+                                <div class="col-md-12">
+                                    <h5 class="mb-3"><i class="ion-ios-paper"></i> Ghi chú</h5>
+                                    <p class="mb-0">@Model.Note</p>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Footer -->
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <p class="mb-2"><strong>Cảm ơn quý khách đã sử dụng dịch vụ!</strong></p>
+                                <p class="text-muted mb-0">
+                                    <small>Mọi thắc mắc xin liên hệ: Hotline 1900 xxxx | Email: support@bikeshop.vn</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button onclick="window.print()" class="btn btn-primary btn-lg">
+                                    <i class="ion-ios-print"></i> In hóa đơn
+                                </button>
+                                <a asp-controller="Rental" asp-action="Details" asp-route-id="@Model.OrderID" class="btn btn-info btn-lg">
+                                    <i class="ion-ios-eye"></i> Xem chi tiết đơn
+                                </a>
+                                <a asp-controller="Rental" asp-action="MyRentals" class="btn btn-secondary btn-lg">
+                                    <i class="ion-ios-list"></i> Danh sách đơn thuê
+                                </a>
+                                @if (!isPaid && Model.OrderStatus?.StatusName != "Hủy" && Model.OrderStatus?.StatusName != "Cancel" && Model.OrderStatus?.StatusName != "Cancelled")
+                                {
+                                    <a asp-action="Checkout" asp-route-orderId="@Model.OrderID" class="btn btn-success btn-lg">
+                                        <i class="ion-ios-cash"></i> Thanh toán ngay
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <style>
+        @@media print {
+            .hero-wrap,
+            .breadcrumbs,
+            .card:last-child,
+            .btn,
+            nav,
+            footer {
+                display: none !important;
+            }
+            
+            #invoiceContent {
+                border: none !important;
+                box-shadow: none !important;
+            }
+            
+            body {
+                background: white !important;
+            }
+        }
+    </style>
+}
+

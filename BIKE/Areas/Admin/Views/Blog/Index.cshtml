@@ -1,0 +1,126 @@
+@{
+    ViewData["Title"] = "Quản lý Blog";
+    Layout = "_AdminLayout";
+}
+@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model IPagedList<BIKE.Models.Blog>
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2><i class="bi bi-file-text"></i> Quản lý Blog</h2>
+                <a asp-area="Admin" asp-controller="Blog" asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Thêm bài viết mới
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <form method="get" asp-area="Admin" asp-controller="Blog" asp-action="Index" class="form-inline">
+                        <div class="input-group">
+                            <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control" placeholder="Tìm kiếm theo tiêu đề, nội dung, tác giả...">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-search"></i> Tìm kiếm
+                            </button>
+                            @if (!string.IsNullOrEmpty(ViewBag.SearchString))
+                            {
+                                <a asp-area="Admin" asp-controller="Blog" asp-action="Index" class="btn btn-secondary">Xóa bộ lọc</a>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tiêu đề</th>
+                                    <th>Tác giả</th>
+                                    <th>Ngày đăng</th>
+                                    <th>Lượt xem</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var blog in Model)
+                                {
+                                    <tr>
+                                        <td>@blog.BlogID</td>
+                                        <td>
+                                            <strong>@(blog.Title?.Length > 50 ? blog.Title.Substring(0, 50) + "..." : blog.Title)</strong>
+                                        </td>
+                                        <td>Admin</td>
+                                        <td>@(blog.PostedDate?.ToString("dd/MM/yyyy") ?? "N/A")</td>
+                                        <td>0</td>
+                                        <td>
+                                            @if (blog.IsPublished == true)
+                                            {
+                                                <span class="badge bg-success">Đã xuất bản</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning">Bản nháp</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <a asp-area="Admin" asp-controller="Blog" asp-action="Edit" asp-route-id="@blog.BlogID" class="btn btn-sm btn-primary" title="Sửa">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <form asp-area="Admin" asp-controller="Blog" asp-action="Delete" asp-route-id="@blog.BlogID" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa bài viết này?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-danger" title="Xóa">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-center mt-4">
+                        @Html.PagedListPager(Model, page => Url.Action("Index", new { area = "Admin", controller = "Blog", page, searchString = ViewBag.SearchString }),
+                            new PagedListRenderOptions
+                            {
+                                LiElementClasses = new[] { "page-item" },
+                                PageClasses = new[] { "page-link" }
+                            })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

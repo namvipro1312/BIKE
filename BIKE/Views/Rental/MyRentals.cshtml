@@ -1,0 +1,308 @@
+@{
+    ViewData["Title"] = "Đơn thuê của tôi";
+}
+@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model IPagedList<BIKE.Models.Order>
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/assets/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span>Đơn thuê của tôi <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-3 bread">Đơn thuê của tôi</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="ion-ios-funnel"></i> Tìm kiếm và Lọc</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="get" asp-action="MyRentals">
+                            <div class="row">
+                                <div class="col-md-4 mb-2">
+                                    <label>Tìm kiếm theo mã đơn:</label>
+                                    <input type="text" name="searchString" class="form-control" placeholder="Nhập mã đơn..." value="@ViewBag.SearchString">
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <label>Lọc theo trạng thái:</label>
+                                    <select name="statusFilter" class="form-control">
+                                        <option value="">Tất cả trạng thái</option>
+                                        @if (ViewBag.Statuses != null)
+                                        {
+                                            @foreach (var status in (List<string>)ViewBag.Statuses)
+                                            {
+                                                var isSelected = ViewBag.StatusFilter != null && ViewBag.StatusFilter.ToString() == status;
+                                                if (isSelected)
+                                                {
+                                                    <option value="@status" selected>@status</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@status">@status</option>
+                                                }
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <label>Lọc theo thanh toán:</label>
+                                    <select name="paymentFilter" class="form-control">
+                                        <option value="">Tất cả</option>
+                                        @{
+                                            var paymentFilterValue = ViewBag.PaymentFilter?.ToString() ?? "";
+                                        }
+                                        @if (paymentFilterValue == "Đã thanh toán")
+                                        {
+                                            <option value="Đã thanh toán" selected>Đã thanh toán</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="Đã thanh toán">Đã thanh toán</option>
+                                        }
+                                        @if (paymentFilterValue == "Chưa thanh toán")
+                                        {
+                                            <option value="Chưa thanh toán" selected>Chưa thanh toán</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="Chưa thanh toán">Chưa thanh toán</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-2 mb-2">
+                                    <label>&nbsp;</label>
+                                    <div>
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            <i class="ion-ios-search"></i> Tìm kiếm
+                                        </button>
+                                        <a asp-action="MyRentals" class="btn btn-secondary btn-block mt-1">
+                                            <i class="ion-ios-refresh"></i> Xóa bộ lọc
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Xe thuê</th>
+                                    <th>Ngày nhận</th>
+                                    <th>Ngày trả</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thanh toán</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var order in Model)
+                                {
+                                    var paymentStatus = order.Payments?.Any(p => p.Status == true) == true ? "Đã thanh toán" : "Chưa thanh toán";
+                                    <tr>
+                                        <td><strong>@order.OrderCode</strong></td>
+                                        <td>
+                                            @if (order.OrderDetails != null && order.OrderDetails.Any())
+                                            {
+                                                var product = order.OrderDetails.First().Product;
+                                                <div>
+                                                    <strong>@product.ProductName</strong><br>
+                                                    <small class="text-muted">@(product.Brand?.BrandName ?? "")</small>
+                                                </div>
+                                            }
+                                        </td>
+                                        <td>
+                                            <strong>@order.RentDate.ToString("dd/MM/yyyy")</strong>
+                                            <br>
+                                            <small class="text-muted">Từ ngày</small>
+                                        </td>
+                                        <td>
+                                            <strong>@order.ReturnDate.ToString("dd/MM/yyyy")</strong>
+                                            <br>
+                                            <small class="text-muted">
+                                                Đến ngày
+                                                @{
+                                                    var rentalDays = (order.ReturnDate - order.RentDate).Days + 1;
+                                                }
+                                                <text>(@rentalDays ngày)</text>
+                                            </small>
+                                        </td>
+                                        <td>
+                                            <strong class="text-primary">@((order.TotalAmount ?? 0).ToString("N0"))đ</strong>
+                                        </td>
+                                        <td>
+                                            @{
+                                                var statusName = order.OrderStatus?.StatusName ?? "N/A";
+                                                var statusClass = statusName switch
+                                                {
+                                                    "Chờ duyệt" or "Chờ xác nhận" => "badge-warning",
+                                                    "Đã xác nhận" => "badge-info",
+                                                    "Đang thuê" => "badge-primary",
+                                                    "Đã trả" or "Đã trả xe" or "Hoàn thành" => "badge-success",
+                                                    "Hủy" or "Đã hủy" => "badge-danger",
+                                                    _ => "badge-secondary"
+                                                };
+                                            }
+                                            <span class="badge @statusClass">@statusName</span>
+                                        </td>
+                                        <td>
+                                            @{
+                                                // Nếu trạng thái là "Đã xác nhận", "Đang thuê", "Đã trả", hoặc "Đã trả xe" → hiển thị "Đã thanh toán"
+                                                var finalPaymentStatus = (statusName == "Đã xác nhận" || 
+                                                                          statusName == "Đang thuê" || 
+                                                                          statusName == "Đã trả" || 
+                                                                          statusName == "Đã trả xe" ||
+                                                                          statusName == "Hoàn thành") 
+                                                                         ? "Đã thanh toán" 
+                                                                         : paymentStatus;
+                                                
+                                                var paymentClass = finalPaymentStatus switch
+                                                {
+                                                    "Đã thanh toán" => "badge-success",
+                                                    "Chưa thanh toán" => "badge-warning",
+                                                    _ => "badge-secondary"
+                                                };
+                                            }
+                                            <span class="badge @paymentClass">@finalPaymentStatus</span>
+                                        </td>
+                                        <td>
+                                            <a asp-action="Details" asp-route-id="@order.OrderID" class="btn btn-sm btn-info">
+                                                <i class="ion-ios-eye"></i> Chi tiết
+                                            </a>
+                                            @{
+                                                var isOrderOnlinePayment = order.Payments?.Any(p => p.Status == true && 
+                                                    (p.PaymentMethod?.PaymentMethodName == "Online" || 
+                                                     p.PaymentMethod?.PaymentMethodName?.Contains("Online") == true ||
+                                                     p.PaymentMethod?.PaymentMethodName?.Contains("Chuyển khoản") == true)) == true;
+                                                var hasOrderPaidCash = order.Payments?.Any(p => p.Status == true && 
+                                                    (p.PaymentMethod?.PaymentMethodName == "Tiền mặt" || 
+                                                     p.PaymentMethod?.PaymentMethodName?.Contains("Tiền mặt") == true)) == true;
+                                                var canCancelOrder = (order.OrderStatus?.StatusName == "Chờ duyệt" || 
+                                                                      order.OrderStatus?.StatusName == "Chờ xác nhận" || 
+                                                                      order.OrderStatus?.StatusName == "Pending") && !hasOrderPaidCash;
+                                            }
+                                            @if (canCancelOrder)
+                                            {
+                                                <form asp-action="Cancel" asp-route-id="@order.OrderID" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn thuê này?@(isOrderOnlinePayment ? " Tiền sẽ được hoàn lại." : "")');">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-sm btn-danger">
+                                                        <i class="ion-ios-close"></i> Hủy
+                                                    </button>
+                                                </form>
+                                            }
+                                            @if (order.OrderStatus?.StatusName == "Đã trả" || order.OrderStatus?.StatusName == "Đã trả xe" || order.OrderStatus?.StatusName == "Hoàn thành")
+                                            {
+                                                <a asp-action="Review" asp-route-id="@order.OrderID" class="btn btn-sm btn-warning">
+                                                    <i class="ion-ios-star"></i> Đánh giá
+                                                </a>
+                                            }
+                                            @{
+                                                // Chỉ hiển thị button "Thanh toán" khi:
+                                                // 1. Payment status thực tế là "Chưa thanh toán"
+                                                // 2. Trạng thái chưa phải "Đã xác nhận", "Đang thuê", "Đã trả", "Hoàn thành"
+                                                // 3. Đơn chưa bị hủy
+                                                var canShowPaymentButton = paymentStatus == "Chưa thanh toán" && 
+                                                                             order.TotalAmount > 0 && 
+                                                                             statusName != "Đã xác nhận" && 
+                                                                             statusName != "Đang thuê" && 
+                                                                             statusName != "Đã trả" && 
+                                                                             statusName != "Đã trả xe" &&
+                                                                             statusName != "Hoàn thành" &&
+                                                                             statusName != "Hủy" && 
+                                                                             statusName != "Đã hủy" &&
+                                                                             statusName != "Cancel" && 
+                                                                             statusName != "Cancelled";
+                                            }
+                                            @if (canShowPaymentButton)
+                                            {
+                                                <a asp-controller="Payment" asp-action="Checkout" asp-route-orderId="@order.OrderID" class="btn btn-sm btn-success">
+                                                    <i class="ion-ios-cash"></i> Thanh toán
+                                                </a>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-center mt-4">
+                        @{
+                            var statusFilterValue = ViewBag.StatusFilter as string;
+                            var paymentFilterValue = ViewBag.PaymentFilter as string;
+                            var searchStringValue = ViewBag.SearchString as string;
+                        }
+                        @{
+                            var pagedListOptions = new PagedListRenderOptions
+                            {
+                                LiElementClasses = new[] { "page-item" },
+                                PageClasses = new[] { "page-link" }
+                            };
+                        }
+                        @Html.PagedListPager(Model, page => Url.Action("MyRentals", new { 
+                            page = page, 
+                            statusFilter = statusFilterValue, 
+                            paymentFilter = paymentFilterValue,
+                            searchString = searchStringValue 
+                        }), pagedListOptions)
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center py-5">
+                    <i class="ion-ios-calendar-outline" style="font-size: 64px; color: #ccc;"></i>
+                    <h4 class="mt-3">Bạn chưa có đơn thuê nào</h4>
+                    <p class="text-muted">Hãy đặt xe ngay để bắt đầu!</p>
+                    <a asp-controller="Home" asp-action="Cars" class="btn btn-primary">
+                        <i class="ion-ios-bicycle"></i> Xem danh sách xe
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</section>

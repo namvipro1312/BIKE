@@ -1,0 +1,119 @@
+@using X.PagedList.Mvc.Core
+@model X.PagedList.IPagedList<BIKE.Models.Order>
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    Layout = "_AdminLayout";
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-calendar-check"></i> Quản lý đơn hàng</h5>
+    </div>
+    <div class="card-body">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        <form method="get" class="mb-3">
+            <div class="input-group">
+                <input type="text" name="searchString" class="form-control" placeholder="Tìm kiếm theo tên khách hàng, số điện thoại, mã đơn..." value="@ViewBag.SearchString">
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-search"></i> Tìm kiếm
+                </button>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>Sản phẩm</th>
+                        <th>Ngày thuê</th>
+                        <th>Ngày trả</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var firstProduct = item.OrderDetails?.FirstOrDefault()?.Product;
+                        <tr>
+                            <td>@item.OrderCode</td>
+                            <td>
+                                @(item.Customer?.FullName ?? item.CustomerName ?? "N/A")<br/>
+                                <small class="text-muted">@(item.Customer?.Phone ?? item.Phone ?? "N/A")</small>
+                            </td>
+                            <td>
+                                @if (firstProduct != null)
+                                {
+                                    <text>@firstProduct.ProductName<br/><small class="text-muted">@firstProduct.LicensePlate</small></text>
+                                }
+                                else
+                                {
+                                    <text>N/A</text>
+                                }
+                            </td>
+                            <td>@item.RentDate.ToString("dd/MM/yyyy")</td>
+                            <td>@item.ReturnDate.ToString("dd/MM/yyyy")</td>
+                            <td>@((item.TotalAmount ?? 0).ToString("N0")) đ</td>
+                            <td>
+                                <span class="badge bg-info">@(item.OrderStatus?.StatusName ?? "N/A")</span>
+                            </td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="Admin" asp-action="EditOrder" asp-route-id="@item.OrderID" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                @{
+                                    var cancelledStatusNames = new[] { "Hủy", "Cancel", "Cancelled", "Hoàn thành", "Completed", "Đã trả" };
+                                    var canCancel = item.OrderStatus != null && !cancelledStatusNames.Contains(item.OrderStatus.StatusName);
+                                }
+                                @if (canCancel)
+                                {
+                                    <form asp-area="Admin" asp-controller="Admin" asp-action="CancelOrder" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.OrderID" />
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Xác nhận hủy đơn hàng @item.OrderCode?');">
+                                            <i class="bi bi-x-circle"></i> Hủy
+                                        </button>
+                                    </form>
+                                }
+                                @if (item.OrderStatus?.StatusName == "Đang thuê" || item.OrderStatus?.StatusName == "Renting")
+                                {
+                                    <form asp-area="Admin" asp-controller="Admin" asp-action="CompleteOrder" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.OrderID" />
+                                        <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Xác nhận hoàn thành đơn hàng?');">
+                                            <i class="bi bi-check-circle"></i>
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-center">
+            @Html.PagedListPager(Model, page => Url.Action("Orders", new { area = "Admin", page, searchString = ViewBag.SearchString }),
+                new PagedListRenderOptions {
+                    LiElementClasses = new string[] { "page-item" },
+                    PageClasses = new string[] { "page-link" }
+                })
+        </div>
+    </div>
+</div>
+

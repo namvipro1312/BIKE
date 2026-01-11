@@ -1,0 +1,1297 @@
+﻿{
+  "CanConnect": true,
+  "Tables": [
+    {
+      "Schema": "dbo",
+      "TableName": "sysdiagrams"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Account"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Blog"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_BlogComment"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Category"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Contact"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Customer"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Menu"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Order"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_OrderDetail"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_OrderStatus"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Payment"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_PaymentMethod"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Product"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_ProductCategory"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_ProductReview"
+    },
+    {
+      "Schema": "dbo",
+      "TableName": "tb_Role"
+    }
+  ],
+  "TableDetails": [
+    {
+      "TableName": "sysdiagrams",
+      "Columns": [
+        {
+          "ColumnName": "name",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 128,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "principal_id",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "diagram_id",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "version",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "definition",
+          "DataType": "varbinary",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 5
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Account",
+      "Columns": [
+        {
+          "ColumnName": "AccountId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Username",
+          "DataType": "varchar",
+          "IsNullable": "NO",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Password",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 100,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "FullName",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 100,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "Phone",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 20,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "Email",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 100,
+          "Default": null,
+          "Position": 6
+        },
+        {
+          "ColumnName": "RoleId",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 7
+        },
+        {
+          "ColumnName": "LastLogin",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 8
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 9
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Blog",
+      "Columns": [
+        {
+          "ColumnName": "BlogId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Title",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Alias",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "CategoryId",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "Description",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "Detail",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 6
+        },
+        {
+          "ColumnName": "Image",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 500,
+          "Default": null,
+          "Position": 7
+        },
+        {
+          "ColumnName": "SeoTitle",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 8
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 9
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 10
+        }
+      ]
+    },
+    {
+      "TableName": "tb_BlogComment",
+      "Columns": [
+        {
+          "ColumnName": "CommentId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Name",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Phone",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 20,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Email",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "Detail",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "BlogId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 6
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 7
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((0))",
+          "Position": 8
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Category",
+      "Columns": [
+        {
+          "ColumnName": "CategoryId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Title",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Alias",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Description",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "Position",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "SeoTitle",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 6
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 7
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 8
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Contact",
+      "Columns": [
+        {
+          "ColumnName": "ContactId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Name",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Phone",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 20,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Email",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "Message",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "IsRead",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((0))",
+          "Position": 6
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 7
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Customer",
+      "Columns": [
+        {
+          "ColumnName": "CustomerId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Name",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Phone",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 20,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Email",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "IdentityCard",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "DriverLicense",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 6
+        },
+        {
+          "ColumnName": "Address",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 7
+        },
+        {
+          "ColumnName": "Username",
+          "DataType": "varchar",
+          "IsNullable": "YES",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 8
+        },
+        {
+          "ColumnName": "Password",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 100,
+          "Default": null,
+          "Position": 9
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 10
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 11
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Menu",
+      "Columns": [
+        {
+          "ColumnName": "MenuId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Title",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Alias",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Position",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "ParentId",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((0))",
+          "Position": 5
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 6
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 7
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Order",
+      "Columns": [
+        {
+          "ColumnName": "OrderId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Code",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "CustomerName",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Phone",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 20,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "Address",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "StartDate",
+          "DataType": "datetime",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 6
+        },
+        {
+          "ColumnName": "EndDate",
+          "DataType": "datetime",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 7
+        },
+        {
+          "ColumnName": "TotalAmount",
+          "DataType": "decimal",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 8
+        },
+        {
+          "ColumnName": "DepositAmount",
+          "DataType": "decimal",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((0))",
+          "Position": 9
+        },
+        {
+          "ColumnName": "Quantity",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 10
+        },
+        {
+          "ColumnName": "OrderStatusId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 11
+        },
+        {
+          "ColumnName": "CustomerId",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 12
+        },
+        {
+          "ColumnName": "PaymentStatus",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((0))",
+          "Position": 13
+        },
+        {
+          "ColumnName": "PaymentMethodId",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 14
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 15
+        },
+        {
+          "ColumnName": "CreatedBy",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 16
+        },
+        {
+          "ColumnName": "ModifiedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 17
+        },
+        {
+          "ColumnName": "ModifiedBy",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 18
+        },
+        {
+          "ColumnName": "Note",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 19
+        }
+      ]
+    },
+    {
+      "TableName": "tb_OrderDetail",
+      "Columns": [
+        {
+          "ColumnName": "OrderDetailId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "OrderId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "ProductId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Price",
+          "DataType": "decimal",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "Quantity",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 5
+        }
+      ]
+    },
+    {
+      "TableName": "tb_OrderStatus",
+      "Columns": [
+        {
+          "ColumnName": "OrderStatusId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Name",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Description",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 3
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Payment",
+      "Columns": [
+        {
+          "ColumnName": "PaymentId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "OrderId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "PaymentMethodId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Amount",
+          "DataType": "decimal",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "TransactionCode",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "PaymentDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 6
+        },
+        {
+          "ColumnName": "Note",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 7
+        },
+        {
+          "ColumnName": "Status",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 8
+        }
+      ]
+    },
+    {
+      "TableName": "tb_PaymentMethod",
+      "Columns": [
+        {
+          "ColumnName": "PaymentMethodId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Name",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Description",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 4
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Product",
+      "Columns": [
+        {
+          "ColumnName": "ProductId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Title",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Alias",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "CategoryId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "LicensePlate",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "Image",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 500,
+          "Default": null,
+          "Position": 6
+        },
+        {
+          "ColumnName": "Description",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 7
+        },
+        {
+          "ColumnName": "Detail",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 8
+        },
+        {
+          "ColumnName": "Price",
+          "DataType": "decimal",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 9
+        },
+        {
+          "ColumnName": "PriceDeposit",
+          "DataType": "decimal",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 10
+        },
+        {
+          "ColumnName": "Quantity",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 11
+        },
+        {
+          "ColumnName": "IsHome",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((0))",
+          "Position": 12
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 13
+        },
+        {
+          "ColumnName": "Status",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 50,
+          "Default": "(\u0027SanSang\u0027)",
+          "Position": 14
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 15
+        },
+        {
+          "ColumnName": "CreatedBy",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 16
+        },
+        {
+          "ColumnName": "ModifiedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 17
+        },
+        {
+          "ColumnName": "ModifiedBy",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 18
+        }
+      ]
+    },
+    {
+      "TableName": "tb_ProductCategory",
+      "Columns": [
+        {
+          "ColumnName": "CategoryId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "Title",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Alias",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Description",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "Icon",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "Position",
+          "DataType": "int",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 6
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 7
+        },
+        {
+          "ColumnName": "ModifiedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 8
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 9
+        }
+      ]
+    },
+    {
+      "TableName": "tb_ProductReview",
+      "Columns": [
+        {
+          "ColumnName": "ProductReviewId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "ProductId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Name",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 150,
+          "Default": null,
+          "Position": 3
+        },
+        {
+          "ColumnName": "Phone",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 20,
+          "Default": null,
+          "Position": 4
+        },
+        {
+          "ColumnName": "Detail",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": -1,
+          "Default": null,
+          "Position": 5
+        },
+        {
+          "ColumnName": "Star",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 6
+        },
+        {
+          "ColumnName": "CreatedDate",
+          "DataType": "datetime",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "(getdate())",
+          "Position": 7
+        },
+        {
+          "ColumnName": "IsActive",
+          "DataType": "bit",
+          "IsNullable": "YES",
+          "MaxLength": null,
+          "Default": "((1))",
+          "Position": 8
+        }
+      ]
+    },
+    {
+      "TableName": "tb_Role",
+      "Columns": [
+        {
+          "ColumnName": "RoleId",
+          "DataType": "int",
+          "IsNullable": "NO",
+          "MaxLength": null,
+          "Default": null,
+          "Position": 1
+        },
+        {
+          "ColumnName": "RoleName",
+          "DataType": "nvarchar",
+          "IsNullable": "NO",
+          "MaxLength": 50,
+          "Default": null,
+          "Position": 2
+        },
+        {
+          "ColumnName": "Description",
+          "DataType": "nvarchar",
+          "IsNullable": "YES",
+          "MaxLength": 250,
+          "Default": null,
+          "Position": 3
+        }
+      ]
+    }
+  ],
+  "ForeignKeys": []
+}

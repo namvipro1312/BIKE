@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Test Image Display";
+}
+
+<div class="container mt-5">
+    <h2>Test hiển thị ảnh</h2>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h4>Test 1: Đường dẫn tuyệt đối (/images/honda-air-blade-d.jpg)</h4>
+            <div class="img rounded d-flex align-items-end" style="background-image: url(/images/honda-air-blade-d.jpg); height: 300px; width: 100%; background-size: cover; background-position: center;">
+            </div>
+            <p class="mt-2">
+                <strong>Đường dẫn:</strong> <code>/images/honda-air-blade-d.jpg</code><br>
+                <strong>File thực tế:</strong> <code>wwwroot/images/honda-air-blade-d.jpg</code>
+            </p>
+        </div>
+        
+        <div class="col-md-6">
+            <h4>Test 2: Sử dụng thẻ img</h4>
+            <img src="/images/honda-air-blade-d.jpg" alt="Honda Air Blade" class="img-fluid" style="max-height: 300px; width: 100%; object-fit: cover;">
+            <p class="mt-2">
+                <strong>Code:</strong> <code>&lt;img src="/images/honda-air-blade-d.jpg"&gt;</code>
+            </p>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h4>Test 3: So sánh với đường dẫn /assets/images/</h4>
+            <div class="img rounded d-flex align-items-end" style="background-image: url(/assets/images/honda-air-blade-d.jpg); height: 300px; width: 100%; background-size: cover; background-position: center;">
+            </div>
+            <p class="mt-2">
+                <strong>Đường dẫn:</strong> <code>/assets/images/honda-air-blade-d.jpg</code>
+            </p>
+        </div>
+        
+        <div class="col-md-6">
+            <h4>Thông tin kỹ thuật</h4>
+            <div class="alert alert-info">
+                <p><strong>ASP.NET Core Static Files:</strong></p>
+                <ul>
+                    <li>Static files được serve từ thư mục <code>wwwroot</code></li>
+                    <li>Đường dẫn web <code>/images/...</code> → File: <code>wwwroot/images/...</code></li>
+                    <li>Đường dẫn web <code>/assets/images/...</code> → File: <code>wwwroot/assets/images/...</code></li>
+                </ul>
+                <p class="mb-0"><strong>Kết luận:</strong> Cả 2 đường dẫn đều hoạt động nếu file tồn tại!</p>
+            </div>
+        </div>
+    </div>
+</div>
+

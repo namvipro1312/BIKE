@@ -1,0 +1,230 @@
+@model BIKE.Controllers.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <div class="icon text-primary">
+                <i class="bi bi-bicycle"></i>
+            </div>
+            <h3>@Model.TotalMotorcycles</h3>
+            <p class="text-muted mb-0">Tổng số sản phẩm</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <div class="icon text-success">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <h3>@Model.AvailableMotorcycles</h3>
+            <p class="text-muted mb-0">Xe có sẵn</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <div class="icon text-info">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+            <h3>@Model.ActiveRentals</h3>
+                        <p class="text-muted mb-0">Đơn đang xử lý</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <div class="icon text-warning">
+                <i class="bi bi-currency-dollar"></i>
+            </div>
+            <h3>@Model.TotalRevenue.ToString("N0") đ</h3>
+            <p class="text-muted mb-0">Tổng doanh thu</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <div class="icon text-danger">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <h3>@ViewBag.PendingRentals</h3>
+            <p class="text-muted mb-0">Đơn chờ xác nhận</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <div class="icon text-success">
+                <i class="bi bi-calendar-month"></i>
+            </div>
+            <h3>@((ViewBag.ThisMonthRevenue ?? 0).ToString("N0")) đ</h3>
+            <p class="text-muted mb-0">Doanh thu tháng này</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <div class="icon text-info">
+                <i class="bi bi-people"></i>
+            </div>
+            <h3>@Model.TotalCustomers</h3>
+            <p class="text-muted mb-0">Tổng khách hàng</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card text-center">
+            <div class="icon text-warning">
+                <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            @{
+                var thisMonthRev = ViewBag.ThisMonthRevenue ?? 0m;
+                var lastMonthRev = ViewBag.LastMonthRevenue ?? 0m;
+                var revenueChange = thisMonthRev > lastMonthRev ? "+" : "";
+                var revenuePercent = lastMonthRev > 0 
+                    ? ((thisMonthRev - lastMonthRev) / lastMonthRev * 100).ToString("F1")
+                    : "0";
+            }
+            <h3>@revenueChange@revenuePercent%</h3>
+            <p class="text-muted mb-0">So với tháng trước</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Thống kê nhanh</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Tổng số khách hàng
+                        <span class="badge bg-primary rounded-pill">@Model.TotalCustomers</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Tổng số đơn hàng
+                        <span class="badge bg-info rounded-pill">@Model.TotalRentals</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Xe đang cho thuê
+                        <span class="badge bg-warning rounded-pill">@(Model.TotalMotorcycles - Model.AvailableMotorcycles)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Đơn chờ xác nhận
+                        <span class="badge bg-danger rounded-pill">@ViewBag.PendingRentals</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-lightning-charge"></i> Thao tác nhanh</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-area="Admin" asp-controller="Admin" asp-action="CreateProduct" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Thêm sản phẩm mới
+                    </a>
+                    <a asp-area="Admin" asp-controller="Admin" asp-action="Orders" class="btn btn-warning">
+                        <i class="bi bi-hourglass-split"></i> Xem đơn chờ xác nhận
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.TopRentedBikes != null)
+{
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-trophy"></i> Top 5 sản phẩm được thuê nhiều nhất</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th>Số lần thuê</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    var topRentedList = ViewBag.TopRentedBikes as List<BIKE.Areas.Admin.Controllers.TopRentedProductViewModel>;
+                                }
+                                @if (topRentedList != null && topRentedList.Any())
+                                {
+                                    @foreach (var product in topRentedList)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>@(product.ProductName ?? "N/A")</strong><br>
+                                                <small class="text-muted">@(product.CategoryName ?? "")</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">@product.Count</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="2" class="text-center text-muted">Chưa có dữ liệu</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Đơn hàng gần đây</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        @{
+                            var recentRentalsList = ViewBag.RecentRentals as List<BIKE.Models.Order>;
+                            var hasRecentRentals = recentRentalsList != null && recentRentalsList.Count > 0;
+                        }
+                        @if (hasRecentRentals)
+                        {
+                            @foreach (var order in recentRentalsList!)
+                            {
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h6 class="mb-1">@order.OrderCode</h6>
+                                            <p class="mb-1 small">@order.Customer.FullName</p>
+                                            <small class="text-muted">@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</small>
+                                        </div>
+                                        <span class="badge bg-info">
+                                            @(order.OrderStatus?.StatusName ?? "N/A")
+                                        </span>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="list-group-item text-center text-muted">Chưa có đơn hàng nào</div>
+                        }
+                    </div>
+                    <div class="mt-3">
+                        <a asp-action="Orders" class="btn btn-sm btn-outline-primary w-100">Xem tất cả đơn hàng</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+

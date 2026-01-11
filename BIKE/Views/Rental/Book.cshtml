@@ -1,0 +1,337 @@
+@{
+    ViewData["Title"] = "Đặt xe";
+}
+@model BIKE.Models.ViewModels.BookRentalViewModel
+@using BIKE.Models
+
+@{
+    var product = ViewBag.Product as Product;
+}
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/assets/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span><a asp-controller="Home" asp-action="Cars">Danh sách xe <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span>Đặt xe <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-3 bread">Đặt xe</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        <!-- Progress Timeline -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="d-flex justify-content-between align-items-center" style="position: relative;">
+                    <div class="text-center" style="flex: 1; position: relative; z-index: 1;">
+                        <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px; font-size: 24px;">
+                            <i class="ion-ios-checkmark"></i>
+                        </div>
+                        <div class="mt-2"><strong>1. Chọn xe</strong></div>
+                    </div>
+                    <div style="flex: 1; height: 2px; background: #01d28e; position: absolute; left: 16.66%; right: 50%; top: 25px; z-index: 0;"></div>
+                    <div class="text-center" style="flex: 1; position: relative; z-index: 1;">
+                        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px; font-size: 20px;">
+                            <strong>2</strong>
+                        </div>
+                        <div class="mt-2"><strong>2. Chọn ngày thuê</strong></div>
+                    </div>
+                    <div style="flex: 1; height: 2px; background: #ddd; position: absolute; left: 50%; right: 16.66%; top: 25px; z-index: 0;"></div>
+                    <div class="text-center" style="flex: 1; position: relative; z-index: 1;">
+                        <div class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px; font-size: 20px;">
+                            <strong>3</strong>
+                        </div>
+                        <div class="mt-2"><strong>3. Thanh toán</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="ion-ios-checkmark-circle"></i> @TempData["SuccessMessage"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="ion-ios-close-circle"></i> @TempData["ErrorMessage"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="ion-ios-calendar"></i> Thông tin đặt xe</h4>
+                    </div>
+                    <div class="card-body">
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                    {
+                                        <li>@error.ErrorMessage</li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+
+                        <form asp-action="Book" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" asp-for="BikeId" />
+
+                            <div class="form-group">
+                                <label asp-for="RentDate" class="font-weight-bold">Ngày nhận xe <span class="text-danger">*</span></label>
+                                <input type="date" asp-for="RentDate" id="RentDate" class="form-control" 
+                                       min="@DateTime.Today.ToString("yyyy-MM-dd")" 
+                                       max="@DateTime.Today.AddMonths(6).ToString("yyyy-MM-dd")" 
+                                       required />
+                                <small class="form-text text-muted">Có thể đặt từ hôm nay đến tối đa 6 tháng</small>
+                                <span asp-validation-for="RentDate" class="text-danger"></span>
+                                <small class="form-text text-danger" id="rentDateError"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="ReturnDate" class="font-weight-bold">Ngày trả xe <span class="text-danger">*</span></label>
+                                <input type="date" asp-for="ReturnDate" id="ReturnDate" class="form-control" 
+                                       min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" 
+                                       required />
+                                <small class="form-text text-muted">Phải sau ngày nhận xe, tối đa 30 ngày</small>
+                                <span asp-validation-for="ReturnDate" class="text-danger"></span>
+                                <small class="form-text text-danger" id="returnDateError"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Notes">Ghi chú</label>
+                                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Nhập ghi chú (nếu có)"></textarea>
+                                <span asp-validation-for="Notes" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">
+                                    <span class="spinner-border spinner-border-sm d-none" id="submitSpinner" role="status" aria-hidden="true"></span>
+                                    <i class="ion-ios-checkmark-circle" id="submitIcon"></i> <span id="submitText">Xác nhận đặt xe</span>
+                                </button>
+                                <a asp-controller="Home" asp-action="Detail" asp-route-id="@Model.BikeId" class="btn btn-secondary btn-lg btn-block mt-2">
+                                    <i class="ion-ios-arrow-back"></i> Quay lại
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="ion-ios-bicycle"></i> Thông tin xe</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (product != null)
+                        {
+                            <div class="text-center mb-3">
+                                <img src="@(!string.IsNullOrEmpty(product.Image) ? product.Image : "/assets/images/car-1.jpg")" 
+                                     alt="@product.ProductName" class="img-fluid rounded" style="max-height: 200px;">
+                            </div>
+                            <h5>@product.ProductName</h5>
+                            <p class="text-muted mb-2">
+                                <strong>Hãng:</strong> @(product.Brand?.BrandName ?? "Chưa xác định")<br>
+                                <strong>Loại:</strong> @(product.ProductCategory?.CategoryName ?? "Chưa xác định")<br>
+                                <strong>Biển số:</strong> @product.LicensePlate
+                            </p>
+                            <hr>
+                            <div class="mb-2">
+                                <strong>Giá thuê:</strong> 
+                                <span class="text-primary font-weight-bold" style="font-size: 1.2em;">
+                                    @((product.PricePerDay ?? 0).ToString("N0"))đ/ngày
+                                </span>
+                            </div>
+                            @if ((product.Deposit ?? 0) > 0)
+                            {
+                                <div class="mb-2">
+                                    <strong>Tiền đặt cọc:</strong> 
+                                    <span class="text-warning">@((product.Deposit ?? 0).ToString("N0"))đ</span>
+                                </div>
+                            }
+                            <hr>
+                            <div id="rentalSummary" class="mt-3">
+                                <div class="alert alert-info">
+                                    <h6 class="mb-2"><i class="ion-ios-calculator"></i> Chi tiết chi phí</h6>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Số ngày thuê:</span>
+                                        <strong id="rentalDays">0</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Giá/ngày:</span>
+                                        <span>@((product.PricePerDay ?? 0).ToString("N0"))đ</span>
+                                    </div>
+                                    @if ((product.Deposit ?? 0) > 0)
+                                    {
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>Tiền đặt cọc:</span>
+                                            <span class="text-warning">@((product.Deposit ?? 0).ToString("N0"))đ</span>
+                                        </div>
+                                    }
+                                    <hr>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <strong>Tổng tiền thuê:</strong>
+                                        <strong class="text-primary" style="font-size: 1.3em;" id="totalAmount">0đ</strong>
+                                    </div>
+                                    <small class="text-muted">
+                                        <i class="ion-ios-information-circle"></i> 
+                                        Tổng tiền sẽ được tính tự động khi bạn chọn ngày
+                                    </small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            var dailyPrice = @(product?.PricePerDay ?? 0);
+            var maxRentalDays = 30;
+            var maxRentDate = new Date('@DateTime.Today.AddMonths(6).ToString("yyyy-MM-dd")');
+            
+            function validateDates() {
+                var rentDateStr = $('#RentDate').val();
+                var returnDateStr = $('#ReturnDate').val();
+                var isValid = true;
+                
+                $('#rentDateError').text('');
+                $('#returnDateError').text('');
+                
+                // Check if dates are filled
+                if (!rentDateStr) {
+                    $('#rentDateError').text('Vui lòng chọn ngày nhận xe');
+                    isValid = false;
+                    return isValid;
+                }
+                
+                if (!returnDateStr) {
+                    $('#returnDateError').text('Vui lòng chọn ngày trả xe');
+                    isValid = false;
+                    return isValid;
+                }
+                
+                // Parse dates (only date part, ignore time)
+                var rentDate = new Date(rentDateStr + 'T00:00:00');
+                var returnDate = new Date(returnDateStr + 'T00:00:00');
+                var today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                // Validate rent date
+                if (rentDate < today) {
+                    $('#rentDateError').text('Ngày nhận xe không thể ở trong quá khứ');
+                    isValid = false;
+                } else if (rentDate > maxRentDate) {
+                    $('#rentDateError').text('Không thể đặt xe quá 6 tháng trong tương lai');
+                    isValid = false;
+                }
+                
+                // Validate return date
+                if (returnDate <= rentDate) {
+                    $('#returnDateError').text('Ngày trả xe phải sau ngày nhận xe');
+                    isValid = false;
+                } else {
+                    var days = Math.ceil((returnDate - rentDate) / (1000 * 60 * 60 * 24));
+                    if (days > maxRentalDays) {
+                        $('#returnDateError').text('Thời gian thuê không được vượt quá 30 ngày');
+                        isValid = false;
+                    }
+                }
+                
+                return isValid;
+            }
+            
+            function calculateTotal() {
+                var rentDate = new Date($('#RentDate').val());
+                var returnDate = new Date($('#ReturnDate').val());
+                
+                if (rentDate && returnDate && returnDate > rentDate) {
+                    var days = Math.ceil((returnDate - rentDate) / (1000 * 60 * 60 * 24)) + 1;
+                    if (days > maxRentalDays) {
+                        $('#rentalDays').html('<span class="text-danger">' + days + ' (vượt quá 30 ngày)</span>');
+                        $('#totalAmount').html('<span class="text-danger">Không hợp lệ</span>');
+                    } else {
+                        var total = days * dailyPrice;
+                        $('#rentalDays').text(days);
+                        $('#totalAmount').text(total.toLocaleString('vi-VN') + 'đ');
+                    }
+                } else {
+                    $('#rentalDays').text('0');
+                    $('#totalAmount').text('0đ');
+                }
+            }
+            
+            $('#RentDate').on('change', function() {
+                var rentDate = $('#RentDate').val();
+                if (rentDate) {
+                    var minReturnDate = new Date(rentDate);
+                    minReturnDate.setDate(minReturnDate.getDate() + 1);
+                    var maxReturnDate = new Date(rentDate);
+                    maxReturnDate.setDate(maxReturnDate.getDate() + maxRentalDays);
+                    
+                    $('#ReturnDate').attr('min', minReturnDate.toISOString().split('T')[0]);
+                    $('#ReturnDate').attr('max', maxReturnDate.toISOString().split('T')[0]);
+                    
+                    // If return date is before new min, update it
+                    if ($('#ReturnDate').val() && new Date($('#ReturnDate').val()) <= minReturnDate) {
+                        $('#ReturnDate').val(minReturnDate.toISOString().split('T')[0]);
+                    }
+                }
+                validateDates();
+                calculateTotal();
+            });
+            
+            $('#ReturnDate').on('change', function() {
+                validateDates();
+                calculateTotal();
+            });
+            
+            $('form').on('submit', function(e) {
+                var isValid = validateDates();
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('Vui lòng kiểm tra lại thông tin ngày thuê!');
+                    return false;
+                }
+                
+                // Show loading
+                $('#submitBtn').prop('disabled', true);
+                $('#submitSpinner').removeClass('d-none');
+                $('#submitIcon').addClass('d-none');
+                $('#submitText').text('Đang xử lý...');
+                
+                // Allow form to submit
+                return true;
+            });
+            
+            calculateTotal();
+        });
+    </script>
+}
+

@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Test Checkout";
+}
+
+<div class="container mt-5">
+    <h2>Test Checkout Page</h2>
+    
+    <div class="alert alert-info">
+        <h4>Debug Information:</h4>
+        <p><strong>User Authenticated:</strong> @User.Identity?.IsAuthenticated</p>
+        <p><strong>Customer ID Claim:</strong> @User.FindFirst("CustomerID")?.Value</p>
+        <p><strong>Current URL:</strong> @Context.Request.Path</p>
+        <p><strong>Query String:</strong> @Context.Request.QueryString</p>
+    </div>
+    
+    <form method="get" action="/Payment/Checkout">
+        <div class="form-group">
+            <label>Order ID to test:</label>
+            <input type="number" name="orderId" class="form-control" placeholder="Enter Order ID" />
+        </div>
+        <button type="submit" class="btn btn-primary">Go to Checkout</button>
+    </form>
+    
+    <hr>
+    
+    <h4>Recent Orders (for testing):</h4>
+    <p>Run this SQL to see recent orders:</p>
+    <pre>SELECT TOP 5 OrderId, Code, CustomerName, CreatedDate FROM tb_Order ORDER BY CreatedDate DESC</pre>
+</div>
+

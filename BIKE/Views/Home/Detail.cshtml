@@ -1,0 +1,576 @@
+@{
+    ViewData["Title"] = "Chi tiết xe";
+}
+@model BIKE.Models.Product
+@using BIKE.Models
+
+<style>
+    /* CSS cho phần đánh giá */
+    .rating-summary {
+        border: 1px solid #e0e0e0;
+    }
+    
+    .review-item {
+        transition: all 0.3s ease;
+    }
+    
+    .review-item:hover {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1) !important;
+        transform: translateY(-2px);
+    }
+    
+    .reviewer-avatar {
+        flex-shrink: 0;
+    }
+    
+    .rating-distribution .progress {
+        border-radius: 10px;
+    }
+    
+    .rating-distribution .progress-bar {
+        border-radius: 10px;
+    }
+    
+    @@media (max-width: 768px) {
+        .rating-summary .row {
+            flex-direction: column;
+        }
+        
+        .rating-summary .col-md-6 {
+            margin-bottom: 20px;
+        }
+    }
+</style>
+
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('/assets/images/bg_3.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-start">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs"><span class="mr-2"><a asp-controller="Home" asp-action="Index">Trang chủ <i class="ion-ios-arrow-forward"></i></a></span> <span>Chi tiết xe <i class="ion-ios-arrow-forward"></i></span></p>
+                <h1 class="mb-3 bread">@Model.ProductName</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-car-details">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <div class="car-details">
+                    @{
+                        // Chỉ dùng ảnh từ trường Image của Product
+                        var imageUrl = !string.IsNullOrEmpty(Model.Image) ? Model.Image : "/assets/images/car-1.jpg";
+                    }
+                    
+                    @* Hiển thị ảnh chính - chỉ hiển thị 1 ảnh *@
+                    <div class="img rounded mb-3" style="background-image: url(@imageUrl); height: 500px; background-size: cover; background-position: center; background-repeat: no-repeat;">
+                    </div>
+                    
+                    <div class="text text-center">
+                        <span class="subheading">@(Model.Brand?.BrandName ?? "Chưa xác định")</span>
+                        <h2>@Model.ProductName</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services">
+                    <div class="media-body py-md-4">
+                        <div class="d-flex mb-3 align-items-center">
+                            <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-dashboard"></span></div>
+                            <div class="text">
+                                <h3 class="heading mb-0 pl-3">Hãng</h3>
+                                <span class="text pl-3">@(Model.Brand?.BrandName ?? "Chưa xác định")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services">
+                    <div class="media-body py-md-4">
+                        <div class="d-flex mb-3 align-items-center">
+                            <div class="icon d-flex align-items-center justify-content-center">
+                                @if (!string.IsNullOrEmpty(Model.ProductCategory?.Icon))
+                                {
+                                    <img src="@Model.ProductCategory.Icon" alt="@Model.ProductCategory.CategoryName" style="width: 40px; height: 40px; object-fit: contain;">
+                                }
+                                else
+                                {
+                                    <span class="flaticon-pistone"></span>
+                                }
+                            </div>
+                            <div class="text">
+                                <h3 class="heading mb-0 pl-3">Loại xe</h3>
+                                <span class="text pl-3">@(Model.ProductCategory?.CategoryName ?? "Chưa xác định")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services">
+                    <div class="media-body py-md-4">
+                        <div class="d-flex mb-3 align-items-center">
+                            <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-car-seat"></span></div>
+                            <div class="text">
+                                <h3 class="heading mb-0 pl-3">Biển số</h3>
+                                <span class="text pl-3">@Model.LicensePlate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services">
+                    <div class="media-body py-md-4">
+                        <div class="d-flex mb-3 align-items-center">
+                            <div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-backpack"></span></div>
+                            <div class="text">
+                                <h3 class="heading mb-0 pl-3">Màu sắc</h3>
+                                <span class="text pl-3">@(Model.Color ?? "Chưa xác định")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 pills">
+                <div class="bd-example bd-example-tabs">
+                    <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="pills-description-tab" data-toggle="pill" href="#pills-description" role="tab" aria-controls="pills-description" aria-expanded="true">Mô tả</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="pills-manufacturer-tab" data-toggle="pill" href="#pills-manufacturer" role="tab" aria-controls="pills-manufacturer" aria-expanded="true">Đánh giá</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade show active" id="pills-description" role="tabpanel" aria-labelledby="pills-description-tab">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <ul class="specifications">
+                                        <li><strong>Giá thuê:</strong> <span>@((Model.PricePerDay ?? 0).ToString("N0"))đ/ngày</span></li>
+                                        @if ((Model.Deposit ?? 0) > 0)
+                                        {
+                                            <li><strong>Tiền đặt cọc:</strong> <span>@((Model.Deposit ?? 0).ToString("N0"))đ</span></li>
+                                        }
+                                        <li><strong>Trạng thái:</strong> <span>@(Model.Status ?? "Chưa xác định")</span></li>
+                                        <li><strong>Đánh giá trung bình:</strong> 
+                                            <span>
+                                                @{
+                                                    var avgRating = ViewBag.TotalReviews > 0 ? (decimal)ViewBag.AverageRating : 0;
+                                                    var fullStars = (int)Math.Floor(avgRating);
+                                                    var hasHalfStar = avgRating - fullStars >= 0.5m;
+                                                }
+                                                @for (int i = 1; i <= 5; i++)
+                                                {
+                                                    if (i <= fullStars)
+                                                    {
+                                                        <i class="ion-ios-star text-warning" style="font-size: 18px;"></i>
+                                                    }
+                                                    else if (i == fullStars + 1 && hasHalfStar)
+                                                    {
+                                                        <i class="ion-ios-star-half text-warning" style="font-size: 18px;"></i>
+                                                    }
+                                                    else
+                                                    {
+                                                        <i class="ion-ios-star-outline text-muted" style="font-size: 18px;"></i>
+                                                    }
+                                                }
+                                                @if (ViewBag.TotalReviews > 0)
+                                                {
+                                                    <strong class="ml-2">@avgRating.ToString("F1")</strong><span class="text-muted">/5.0</span>
+                                                    <span class="text-muted ml-2">(@ViewBag.TotalReviews đánh giá)</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted ml-2">(Chưa có đánh giá)</span>
+                                                }
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-8">
+                                    <h4>Mô tả</h4>
+                                    <p>@(!string.IsNullOrEmpty(Model.Description) ? Model.Description : "Không có mô tả.")</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="pills-manufacturer" role="tabpanel" aria-labelledby="pills-manufacturer-tab">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    @if (Model.ProductReviews != null && Model.ProductReviews.Any(r => r.IsApproved == true))
+                                    {
+                                        var approvedReviews = Model.ProductReviews.Where(r => r.IsApproved == true).OrderByDescending(r => r.ReviewDate).ToList();
+                                        var ratingDist = ViewBag.RatingDistribution as Dictionary<int, int> ?? new Dictionary<int, int>();
+                                        
+                                        <div class="mb-4">
+                                            <h4 class="mb-3">Đánh giá từ khách hàng</h4>
+                                            
+                                            @* Phân phối đánh giá *@
+                                            @if (ViewBag.TotalReviews > 0)
+                                            {
+                                                <div class="rating-summary mb-4 p-3 bg-light rounded">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="text-center mb-3">
+                                                                <div class="display-4 font-weight-bold text-primary">@ViewBag.AverageRating</div>
+                                                                <div class="mb-2">
+                                                                    @{
+                                                                        var avgRating2 = ViewBag.TotalReviews > 0 ? (decimal)ViewBag.AverageRating : 0;
+                                                                        var fullStars2 = (int)Math.Floor(avgRating2);
+                                                                        var hasHalfStar2 = avgRating2 - fullStars2 >= 0.5m;
+                                                                    }
+                                                                    @for (int i = 1; i <= 5; i++)
+                                                                    {
+                                                                        if (i <= fullStars2)
+                                                                        {
+                                                                            <i class="ion-ios-star text-warning" style="font-size: 24px;"></i>
+                                                                        }
+                                                                        else if (i == fullStars2 + 1 && hasHalfStar2)
+                                                                        {
+                                                                            <i class="ion-ios-star-half text-warning" style="font-size: 24px;"></i>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <i class="ion-ios-star-outline text-muted" style="font-size: 24px;"></i>
+                                                                        }
+                                                                    }
+                                                                </div>
+                                                                <div class="text-muted">Từ @ViewBag.TotalReviews đánh giá</div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="rating-distribution">
+                                                                @for (int star = 5; star >= 1; star--)
+                                                                {
+                                                                    var count = ratingDist.ContainsKey(star) ? ratingDist[star] : 0;
+                                                                    var percentage = ViewBag.TotalReviews > 0 ? (count * 100.0 / ViewBag.TotalReviews) : 0;
+                                                                    <div class="d-flex align-items-center mb-2">
+                                                                        <div class="mr-2" style="width: 60px;">
+                                                                            <span>@star <i class="ion-ios-star text-warning"></i></span>
+                                                                        </div>
+                                                                        <div class="flex-grow-1">
+                                                                            <div class="progress" style="height: 20px;">
+                                                                                <div class="progress-bar bg-warning" role="progressbar" style="width: @percentage%" aria-valuenow="@percentage" aria-valuemin="0" aria-valuemax="100"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="ml-2" style="width: 50px; text-align: right;">
+                                                                            <span class="text-muted">@count</span>
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                        
+                                        @* Danh sách đánh giá *@
+                                        <div class="reviews-list">
+                                            @foreach (var review in approvedReviews)
+                                            {
+                                                <div class="review-item mb-4 p-4 border rounded shadow-sm" style="background-color: #fff;">
+                                                    <div class="d-flex align-items-start mb-3">
+                                                        <div class="reviewer-avatar mr-3">
+                                                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; font-size: 20px; font-weight: bold;">
+                                                                @((review.CustomerName ?? "K").Substring(0, 1).ToUpper())
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex-grow-1">
+                                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                                <div>
+                                                                    <strong class="d-block">@(review.CustomerName ?? "Khách hàng")</strong>
+                                                                    <small class="text-muted">@review.ReviewDate.ToString("dd/MM/yyyy HH:mm")</small>
+                                                                </div>
+                                                            </div>
+                                                            <div class="mb-2">
+                                                                @if (review.Rating > 0)
+                                                                {
+                                                                    @for (int i = 1; i <= 5; i++)
+                                                                    {
+                                                                        if (i <= review.Rating)
+                                                                        {
+                                                                            <i class="ion-ios-star text-warning" style="font-size: 16px;"></i>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <i class="ion-ios-star-outline text-muted" style="font-size: 16px;"></i>
+                                                                        }
+                                                                    }
+                                                                    <span class="ml-2 text-muted">(@review.Rating/5)</span>
+                                                                }
+                                                            </div>
+                                                            @if (!string.IsNullOrEmpty(review.Comment))
+                                                            {
+                                                                <p class="mb-0" style="line-height: 1.6;">@review.Comment</p>
+                                                            }
+                                                            else
+                                                            {
+                                                                <p class="mb-0 text-muted font-italic">Không có nhận xét.</p>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center py-5">
+                                            <i class="ion-ios-star-outline" style="font-size: 48px; color: #ccc;"></i>
+                                            <p class="mt-3 text-muted">Chưa có đánh giá nào cho sản phẩm này.</p>
+                                        </div>
+                                    }
+
+                                    <!-- Form đánh giá (chỉ hiển thị khi đã đăng nhập và chưa đánh giá) -->
+                                    @if (ViewBag.IsLoggedIn == true && ViewBag.HasReviewed != true)
+                                    {
+                                        <div class="mt-5 pt-4 border-top">
+                                            <h4 class="mb-4" style="font-style: italic; font-size: 1.5rem;">Add a review</h4>
+                                            <p class="text-muted mb-4">Your email address will not be published.</p>
+                                            
+                                            <form id="reviewForm" method="post" asp-action="SubmitReview">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="productId" value="@Model.ProductID" />
+                                                
+                                                <div class="form-group mb-4">
+                                                    <label class="font-weight-bold">Your rating <span class="text-danger">*</span></label>
+                                                    <div class="rating-input mb-3">
+                                                        @for (int i = 5; i >= 1; i--)
+                                                        {
+                                                            <input type="radio" name="rating" value="@i" id="rating_@i" required>
+                                                            <label for="rating_@i" class="rating-star">
+                                                                <i class="ion-ios-star-outline"></i>
+                                                            </label>
+                                                        }
+                                                    </div>
+                                                    <small class="text-muted">Chọn số sao từ 1 đến 5</small>
+                                                </div>
+
+                                                <div class="form-group mb-3">
+                                                    <label for="customerName" class="font-weight-bold">Your Name <span class="text-danger">*</span></label>
+                                                    <input type="text" name="customerName" id="customerName" class="form-control" 
+                                                           value="@ViewBag.CustomerName" required readonly>
+                                                </div>
+
+                                                <div class="form-group mb-3">
+                                                    <label for="customerEmail" class="font-weight-bold">Your Email <span class="text-danger">*</span></label>
+                                                    <input type="email" name="customerEmail" id="customerEmail" class="form-control" 
+                                                           value="@ViewBag.CustomerEmail" required readonly>
+                                                </div>
+
+                                                <div class="form-group mb-3">
+                                                    <label for="customerPhone">Phone number</label>
+                                                    <input type="text" name="customerPhone" id="customerPhone" class="form-control" 
+                                                           value="@ViewBag.CustomerPhone" readonly>
+                                                </div>
+
+                                                <div class="form-group mb-4">
+                                                    <label for="comment" class="font-weight-bold">Message</label>
+                                                    <textarea name="comment" id="comment" class="form-control" rows="5" 
+                                                              placeholder="Chia sẻ trải nghiệm của bạn về xe này..."></textarea>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <button type="submit" class="btn btn-primary btn-lg">
+                                                        <i class="ion-ios-checkmark-circle"></i> Gửi đánh giá
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    }
+                                    else if (ViewBag.IsLoggedIn == true && ViewBag.HasReviewed == true)
+                                    {
+                                        <div class="mt-5 pt-4 border-top">
+                                            <div class="alert alert-info">
+                                                <i class="ion-ios-information-circle"></i> Bạn đã đánh giá sản phẩm này rồi.
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="mt-5 pt-4 border-top">
+                                            <div class="alert alert-info">
+                                                <p class="mb-2">Vui lòng <a asp-controller="Account" asp-action="Login" class="alert-link">đăng nhập</a> để đánh giá sản phẩm này.</p>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-12 text-center">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (Model.Status == "Có sẵn" || Model.Status == "Available" || Model.Status == "Sẵn sàng" || Model.Status == "SanSang")
+                    {
+                        <a asp-controller="Rental" asp-action="Book" asp-route-productId="@Model.ProductID" class="btn btn-primary py-3 px-5" style="font-size: 18px;">
+                            <i class="ion-ios-calendar"></i> Đặt xe ngay
+                        </a>
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="ion-ios-information-circle"></i> 
+                                Chọn ngày thuê và thanh toán dễ dàng với VietQR
+                            </small>
+                        </div>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary py-3 px-4" disabled>
+                            <i class="ion-ios-close-circle"></i> Xe không có sẵn
+                        </button>
+                    }
+                }
+                else
+                {
+                    <a href="#" class="btn btn-primary py-3 px-5" style="font-size: 18px;" data-toggle="modal" data-target="#loginModal" data-product-id="@Model.ProductID" data-redirect-url="@Url.Action("Book", "Rental", new { productId = Model.ProductID })">
+                        <i class="ion-ios-calendar"></i> Đặt xe ngay
+                    </a>
+                    <div class="mt-3">
+                        <small class="text-warning">
+                            <i class="ion-ios-lock"></i> 
+                            Vui lòng đăng nhập để đặt xe
+                        </small>
+                    </div>
+                }
+                <a asp-controller="Home" asp-action="Cars" class="btn btn-secondary py-3 px-4 ml-2">Xem thêm xe khác</a>
+            </div>
+        </div>
+        @if (ViewBag.RelatedProducts != null)
+        {
+            var relatedProducts = ViewBag.RelatedProducts as List<Product> ?? new List<Product>();
+            @if (relatedProducts.Any())
+            {
+                <div class="row mt-5">
+                    <div class="col-md-12 heading-section text-center ftco-animate mb-5">
+                        <span class="subheading">Xe liên quan</span>
+                        <h2 class="mb-2">Xe tương tự</h2>
+                    </div>
+                </div>
+                <div class="row">
+                    @foreach (var product in relatedProducts)
+                    {
+                        // Chỉ dùng ảnh từ trường Image của Product
+                        var relatedImageUrl = !string.IsNullOrEmpty(product.Image) ? product.Image : "/assets/images/car-1.jpg";
+                        <div class="col-md-4 mb-4">
+                            <div class="car-wrap rounded ftco-animate">
+                                <div class="img rounded d-flex align-items-end" style="background-image: url(@relatedImageUrl);">
+                                </div>
+                                <div class="text">
+                                    <h2 class="mb-0"><a asp-controller="Home" asp-action="Detail" asp-route-id="@product.ProductID">@product.ProductName</a></h2>
+                                    <div class="d-flex mb-3">
+                                        <span class="cat">@(product.Brand?.BrandName ?? "Chưa xác định")</span>
+                                        <p class="price ml-auto">@((product.PricePerDay ?? 0).ToString("N0"))đ <span>/ngày</span></p>
+                                    </div>
+                                    <p class="d-flex mb-0 d-block">
+                                        <a asp-controller="Home" asp-action="Detail" asp-route-id="@product.ProductID" class="btn btn-primary py-2 mr-1">Xem chi tiết</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        .rating-input {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+
+        .rating-input input[type="radio"] {
+            display: none;
+        }
+
+        .rating-input label {
+            font-size: 2em;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin-right: 5px;
+        }
+
+        .rating-input label:hover,
+        .rating-input label:hover ~ label {
+            color: #ffc107;
+        }
+
+        .rating-input input[type="radio"]:checked ~ label {
+            color: #ffc107;
+        }
+
+        .rating-input input[type="radio"]:checked ~ label ~ label {
+            color: #ffc107;
+        }
+    </style>
+    <script>
+        $(document).ready(function() {
+            // Xử lý rating stars
+            $('.rating-input input[type="radio"]').on('change', function() {
+                var rating = $(this).val();
+                var labels = $(this).closest('.rating-input').find('label');
+                labels.each(function(index) {
+                    if (index < rating) {
+                        $(this).find('i').removeClass('ion-ios-star-outline').addClass('ion-ios-star');
+                    } else {
+                        $(this).find('i').removeClass('ion-ios-star').addClass('ion-ios-star-outline');
+                    }
+                });
+            });
+
+            // Xử lý submit form
+            $('#reviewForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                var formData = {
+                    productId: $('input[name="productId"]').val(),
+                    rating: $('input[name="rating"]:checked').val(),
+                    comment: $('#comment').val(),
+                    customerName: $('#customerName').val(),
+                    customerEmail: $('#customerEmail').val(),
+                    customerPhone: $('#customerPhone').val(),
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                };
+
+                if (!formData.rating) {
+                    alert('Vui lòng chọn đánh giá.');
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("SubmitReview", "Home")',
+                    type: 'POST',
+                    data: formData,
+                    success: function(response) {
+                        if (response.success) {
+                            alert(response.message);
+                            location.reload(); // Reload để hiển thị review mới
+                        } else {
+                            alert(response.message);
+                        }
+                    },
+                    error: function() {
+                        alert('Có lỗi xảy ra. Vui lòng thử lại.');
+                    }
+                });
+            });
+        });
+    </script>
+}
+
